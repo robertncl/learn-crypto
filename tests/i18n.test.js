@@ -17,6 +17,11 @@ describe('index.html keys', () => {
     // the page without running `bun tools/i18n.mjs keys`.
     expect(computeKeys(html).html === html).toBe(true);
   });
+
+  test('every id is unique, so no demo can pick up another demo\'s element', () => {
+    const ids = [...read('index.html').matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+    expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
+  });
 });
 
 describe.each(LANGS)('%s catalog', (lang) => {

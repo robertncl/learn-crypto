@@ -1,8 +1,9 @@
 # ⛓️ ChainLab — learn blockchain interactively
 
-An interactive, single-page course on blockchain and cryptocurrency. Ten modules
-with nearly forty live, hands-on demos running entirely in your browser — no
-build step required, no dependencies, no real coins.
+An interactive, single-page course on blockchain and cryptocurrency. Thirteen
+modules with about fifty live, hands-on demos, calculation practice and a final exam,
+running entirely in your browser — no build step required, no dependencies, no real
+coins.
 
 ## Run it
 
@@ -67,23 +68,29 @@ language is incomplete.
 | --- | --- |
 | 1 · Blockchain basics | Corrupt nodes until a forged history wins the vote (51% attacks, Sybil resistance) · a three-question “do you need a blockchain?” tool |
 | 2 · Hashing | Live SHA-256 with byte counts · avalanche effect as a 256-bit grid · Merkle tree with inclusion proofs · preimage vs collision hunt (the birthday bound) · commit–reveal with and without a salt |
-| 3 · Blocks & the chain | Break and re-mine a 4-block chain · hash real Bitcoin headers (genesis, #1, #170, #210,000, #840,000) with SHA-256d and re-mine Satoshi’s genesis nonce |
+| 3 · Blocks & the chain | Break and re-mine a 4-block chain · hash real Bitcoin headers (genesis, #1, #170, #210,000, #840,000) with SHA-256d and re-mine Satoshi’s genesis nonce · fork the chain and force a reorg |
 | 4 · Mining & proof of work | Miner (difficulty 1–6) with per-block luck chart · solo-mining vs pool odds · difficulty-retarget simulator · halving supply curve |
-| 5 · Keys, wallets & signatures | ECDSA sign/verify · elliptic curve y² = x³ + 7 (mod 97) with a brute-force discrete log · one key → Ethereum and Bitcoin addresses, with checksum typo tests · BIP-39 phrase → BIP-32/44/84 addresses · private-key recovery from a reused nonce |
-| 6 · Transactions & consensus | UTXO wallet (coin selection, change, fees, double-spends) · fee-rate block builder · double-spend race (whitepaper vs exact odds, Monte Carlo) · stake-weighted proposer selection with slashing |
+| 5 · Keys, wallets & signatures | ECDSA sign/verify · elliptic curve y² = x³ + 7 (mod 97) with a brute-force and a baby-step giant-step discrete log · one key → Ethereum and Bitcoin addresses, with checksum typo tests · BIP-39 phrase → BIP-32/44/84 addresses · private-key recovery from a reused nonce |
+| 6 · Transactions & consensus | UTXO wallet (coin selection, change, fees, double-spends) · fee-rate block builder · double-spend race (whitepaper vs exact odds, Monte Carlo) · stake-weighted proposer selection with slashing · stall or break finality |
 | 7 · Ethereum & smart contracts | Token contract · function-selector/calldata encoder (Keccak-256) · EVM bytecode stepper with gas · EIP-1559 base-fee simulator · fee estimator · reentrancy (The DAO) step-through |
 | 8 · NFTs & digital ownership | Mint and trade ERC-721 tokens · link rot across HTTPS / IPFS / on-chain metadata with real CIDs · marketplace approvals, royalties and a drainer scam |
 | 9 · DeFi | Constant-product AMM with an x · y = k chart · sandwich attack vs slippage tolerance · impermanent-loss calculator · over-collateralized loan and liquidation |
 | 10 · Zero-knowledge proofs | The magic cave · a real graph 3-colouring proof with SHA-256 commitments — play the verifier and catch a bluffer |
+| 11 · Bitcoin Script & Lightning | Script stepper (P2PKH, 2-of-3 multisig, HTLC) with real signatures · payment channel with revocation and a penalty · multi-hop HTLC route with shrinking deadlines |
+| 12 · Scaling & rollups | Rollup fee calculator (calldata vs blobs) · interactive fraud proof by bisection · data-availability sampling with and without erasure coding |
+| 13 · Security lab | Sign-or-reject wallet requests · find the vulnerable line in five contracts · oracle manipulation with a flash loan (spot vs TWAP) · k-of-n custody planner |
 
 Every module ends with key takeaways and collapsible **“Go deeper”** sections
 with protocol detail: the trilemma, length-extension attacks, version rolling
 and midstates, Schnorr and the quantum question, UTXO vs accounts, forks and
 finality, MEV, oracles, stablecoins, rollups, ERC-721 vs ERC-1155, flash loans,
-concentrated liquidity, SNARKs vs STARKs and trusted-setup ceremonies.
+concentrated liquidity, SNARKs vs STARKs, trusted-setup ceremonies, SegWit and Taproot,
+time locks, bridges, sequencers, the Bybit theft, auditing tools and EIP-7702.
 
-Each module ends with a quiz (70% to pass; best score remembered); progress is
-saved in `localStorage`. The glossary has 70+ searchable terms.
+Each module ends with two **practice problems** (fresh numbers every time, with a
+hint and a worked solution) and a quiz (70% to pass; best score remembered). The
+**final exam** draws 20 questions across all modules (80% to pass) and lists what to
+review. Progress is saved in `localStorage`. The glossary has 80+ searchable terms.
 
 ## Project layout
 
@@ -91,13 +98,14 @@ saved in `localStorage`. The glossary has 70+ searchable terms.
 index.html        all course content, one <section> per module
 css/styles.css    design tokens (light/dark via light-dark()), layout, components
 js/app.js         entry point: boots every demo
-js/core/          router, theme, progress, quizzes, SVG charts, glossary, DOM helpers,
+js/core/          router, theme, progress, quizzes, practice, exam, SVG charts, glossary, DOM helpers,
                   i18n (language loading, t(), translated markup)
 js/demos/         one file per course module
 js/lib/           pure, tested building blocks: SHA-256, Keccak-256, RIPEMD-160,
                   secp256k1/ECDSA (RFC 6979), Base58Check/Bech32/EIP-55/CIDv1,
-                  BIP-39/32, Bitcoin headers, consensus maths, AMM maths
-js/data/          quiz questions, the BIP-39 wordlist, real Bitcoin block headers
+                  BIP-39/32, Bitcoin headers, consensus maths, AMM maths, a Bitcoin
+                  Script interpreter, scaling and security maths
+js/data/          quiz questions, practice problems, security cases, the BIP-39 wordlist, real Bitcoin block headers
 js/i18n/          one translation catalog per language (en.js = demo strings)
 tools/i18n.mjs    translation workflow: keys, check, export, import
 tests/            bun test suites for js/lib and the translations
@@ -119,6 +127,10 @@ constant-time** — never use it to protect real funds.
 - the real block headers used in Module 3 (each must hash below its own target)
 - the attack-probability table from the Bitcoin whitepaper, Monte Carlo checks,
   retargeting, EIP-1559 and AMM/impermanent-loss maths
+- the Bitcoin Script interpreter and the rollup, fraud-proof, sampling, routing,
+  oracle, custody and finality maths
+- practice problems (300 draws each), the exam draw, and quiz data — including that
+  the longest option isn’t usually the right one
 - every translation: complete, no stale keys, placeholders and inline tags intact,
   plural forms present, links limited to in-page and https, every `t()` key defined
 

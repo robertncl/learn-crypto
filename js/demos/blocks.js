@@ -313,3 +313,75 @@ export function initHeaderDemo() {
   $('#hdr-restore').addEventListener('click', () => setNonce(realNonce));
   renderBlock();
 }
+
+/* ============================== Module 3: forks and reorganizations ============================== */
+
+export function initForkDemo() {
+  const TRUNK = 100; // height of the last block both miners agree on
+  const view = $('#fork-view');
+  const verdict = $('#fork-verdict');
+  let state;
+
+  /* The payment waits in the mempool. A's first block includes it; B's branch picks it up only
+     once your node has switched to B and returned the payment to the mempool. */
+  const reset = () => {
+    state = { len: { A: 0, B: 0 }, active: 'A', payIn: { A: 1, B: null }, reorgs: 0 };
+    say('neutral', t('fork.start'));
+    render();
+  };
+  function say(kind, text) {
+    verdict.className = `verdict ${kind}`;
+    verdict.textContent = text;
+  }
+  const confirmations = () => {
+    const { active, len, payIn } = state;
+    return payIn[active] && len[active] >= payIn[active] ? len[active] - payIn[active] + 1 : 0;
+  };
+
+  function find(miner) {
+    const before = confirmations();
+    const { len, active, payIn } = state;
+    len[miner]++;
+    if (miner === 'B' && active === 'B' && !payIn.B) payIn.B = len.B;
+    const other = active === 'A' ? 'B' : 'A';
+    if (len[other] > len[active]) {
+      state.active = other;
+      // A branch that starts from nothing isn't a reorg: no block of yours was abandoned.
+      const depth = len[active];
+      if (depth) state.reorgs++;
+      const vars = { n: depth, depth, branch: other, before, after: confirmations() };
+      if (depth) say('bad', t('fork.reorg', vars));
+      else say('ok', t('fork.extend', { branch: other, height: TRUNK + len[other] }));
+    } else if (len.A === len.B) {
+      say('warn', t('fork.tie', { height: TRUNK + len.A, branch: active }));
+    } else if (miner === active) {
+      say('ok', t('fork.extend', { branch: active, height: TRUNK + len[active] }));
+    } else {
+      say('warn', t('fork.behind', { branch: miner, n: len[active] - len[miner], v: len[active] - len[miner] }));
+    }
+    render();
+  }
+
+  function render() {
+    const { len, active, payIn, reorgs } = state;
+    const block = (label, height, cls, pays) => el('li', { className: `fork-block ${cls}` },
+      el('strong', { textContent: `#${height}` }), ` ${label}`, pays && el('span', { className: 'fork-pay', textContent: t('fork.hasPay') }));
+    const row = (m) => el('li', {},
+      el('span', { className: 'fork-name', textContent: t(len[m] === 0 ? 'fork.branchEmpty' : m === active ? 'fork.branchActive' : 'fork.branchStale', { m }) }),
+      el('ol', { className: 'fork-row' }, ...Array.from({ length: len[m] }, (_, i) =>
+        block(m, TRUNK + i + 1, m === active ? 'is-active' : 'is-stale', payIn[m] === i + 1))));
+    view.replaceChildren(
+      el('ol', { className: 'fork-row' }, block('', TRUNK - 1, 'is-active'), block('', TRUNK, 'is-active')),
+      el('ul', { className: 'fork-branches' }, row('A'), row('B')));
+    const n = confirmations();
+    $('#fork-tip').textContent = len[active] ? t('fork.tip', { branch: active, height: TRUNK + len[active] }) : `#${TRUNK}`;
+    $('#fork-pay').textContent = n ? t('fork.conf', { n, v: n }) : t('fork.unconfirmed');
+    $('#fork-reorgs').textContent = String(reorgs);
+    const full = Math.max(len.A, len.B) >= 8;
+    $('#fork-a').disabled = $('#fork-b').disabled = full;
+  }
+  $('#fork-a').addEventListener('click', () => find('A'));
+  $('#fork-b').addEventListener('click', () => find('B'));
+  $('#fork-reset').addEventListener('click', reset);
+  reset();
+}

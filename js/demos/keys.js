@@ -1,6 +1,7 @@
 import { $, $$, el, enc, prefersReducedMotion, sha256Hex, sleep, svgEl } from '../core/dom.js';
 import { t, tNodes } from '../core/i18n.js';
 import { bigIntToHex, bytesToBigInt, bytesToHex, randomBigIntBelow, utf8 } from '../lib/bytes.js';
+import { babyGiant } from '../lib/scaling.js';
 import { sha256 } from '../lib/sha256.js';
 import { N, encodePoint, getPublicKey, recoverFromNonceReuse, rfc6979Nonce, sign } from '../lib/secp256k1.js';
 import { addressesForKey } from '../lib/addresses.js';
@@ -101,6 +102,7 @@ export function initCurveDemo() {
   const slider = $('#curve-k');
   const verdict = $('#curve-verdict');
   const crackBtn = $('#curve-crack');
+  const smartBtn = $('#curve-smart');
   const toSvg = (pt) => ({ cx: pt.x, cy: P - 1 - pt.y }); // flip so y grows upward
   let secret = null;
   let cracking = false;
@@ -153,7 +155,7 @@ export function initCurveDemo() {
     if (cracking) return;
     secret = 2 + Math.floor(Math.random() * (ORDER - 3));
     const target = multiples[secret];
-    crackBtn.disabled = false;
+    crackBtn.disabled = smartBtn.disabled = false;
     verdict.className = 'verdict neutral';
     verdict.textContent = t('curve.hidden', { x: target.x, y: target.y });
     render();
@@ -162,7 +164,7 @@ export function initCurveDemo() {
   crackBtn.addEventListener('click', async () => {
     if (!secret || cracking) return;
     cracking = true;
-    crackBtn.disabled = true;
+    crackBtn.disabled = smartBtn.disabled = true;
     const target = multiples[secret];
     const animate = !prefersReducedMotion();
     let m = 1;
@@ -179,6 +181,20 @@ export function initCurveDemo() {
     cracking = false;
     verdict.className = 'verdict ok';
     verdict.textContent = t('curve.found', { n: m, m, order: ORDER });
+    secret = null;
+  });
+
+  /* The square-root attack: tabulate the first ~√n multiples, then leap back √n at a time. */
+  smartBtn.addEventListener('click', () => {
+    if (!secret || cracking) return;
+    const found = babyGiant({
+      G, target: multiples[secret], order: ORDER, add, neg: (pt) => ({ x: pt.x, y: modp(-pt.y) }), key: (pt) => (pt ? `${pt.x},${pt.y}` : 'O'),
+    });
+    slider.value = String(found.k);
+    crackBtn.disabled = smartBtn.disabled = true;
+    render();
+    verdict.className = 'verdict ok';
+    verdict.textContent = t('curve.smart', { k: found.k, table: found.table, giants: found.giants, i: found.giants, j: found.k - found.giants * found.table, ops: found.ops });
     secret = null;
   });
 
