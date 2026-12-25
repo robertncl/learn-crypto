@@ -37,8 +37,8 @@
     <a class="brand" href="#/home" data-i18n="h02df4a8a"><strong>ChainLab</strong></a>
     <div class="header-tools">
       <p class="progress-wrap">
-        <span id="progress-label" data-i18n="h07ab88d4">0 / 10 modules</span>
-        <progress id="course-progress" max="10" value="0" aria-labelledby="progress-label"></progress>
+        <span id="progress-label" data-i18n="h2313bb78">0 / 13 modules</span>
+        <progress id="course-progress" max="13" value="0" aria-labelledby="progress-label"></progress>
       </p>
       <label class="visually-hidden" for="lang-select" data-i18n="h89b86ab0">Language</label>
       <select id="lang-select" class="lang-select" translate="no">
@@ -69,6 +69,10 @@
           <li><a href="#/nft" data-route="nft"><span class="num">8</span> <span data-i18n="h8ad9e9eb">NFTs &amp; digital ownership</span> <span class="done-mark" hidden></span></a></li>
           <li><a href="#/defi" data-route="defi"><span class="num">9</span> <span data-i18n="hbed4a30e">DeFi: exchanges &amp; loans</span> <span class="done-mark" hidden></span></a></li>
           <li><a href="#/zk" data-route="zk"><span class="num">10</span> <span data-i18n="h214d0d5c">Zero-knowledge proofs</span> <span class="done-mark" hidden></span></a></li>
+          <li><a href="#/script" data-route="script"><span class="num">11</span> <span data-i18n="h896d316d">Bitcoin Script &amp; Lightning</span> <span class="done-mark" hidden></span></a></li>
+          <li><a href="#/scaling" data-route="scaling"><span class="num">12</span> <span data-i18n="h80909639">Scaling &amp; rollups</span> <span class="done-mark" hidden></span></a></li>
+          <li><a href="#/security" data-route="security"><span class="num">13</span> <span data-i18n="h42311009">Security lab</span> <span class="done-mark" hidden></span></a></li>
+          <li><a href="#/exam" data-route="exam" data-i18n="h3d5c3910">Final exam</a></li>
           <li><a href="#/glossary" data-route="glossary" data-i18n="h7427cf69">Glossary</a></li>
         </ul>
       </nav>
@@ -86,11 +90,7 @@
       <section id="home" class="view">
         <div class="hero">
           <h1 data-i18n="h1a6a8069">Learn blockchain by <em>playing with one</em></h1>
-          <p class="lede" data-i18n="h74b08ed1">
-            Ten modules take you from “what even is a blockchain?” to mining real Bitcoin headers, deriving wallet
-            addresses, stepping through the EVM, trading against a liquidity pool and verifying a zero-knowledge proof —
-            with nearly forty live demos running right in your browser. No wallets, no real coins, nothing to install.
-          </p>
+          <p class="lede" data-i18n="hf302d319">Thirteen modules take you from “what even is a blockchain?” to mining real Bitcoin headers, deriving wallet addresses, stepping through the EVM, winning a fraud proof and auditing contracts — with about fifty live demos running right in your browser. No wallets, no real coins, nothing to install.</p>
           <p><a class="btn primary big" href="#/basics" data-i18n="h95d27bd4">Start learning →</a></p>
         </div>
 
@@ -146,6 +146,21 @@
             <p data-i18n="h69a3fee2">Catch a bluffer in the magic cave, then verify a real zero-knowledge proof built from hash commitments.</p>
             <p class="card-status" hidden data-i18n="h1798b3ba">Completed</p>
           </article>
+          <article class="module-card" data-module="script">
+            <h3 data-i18n="h6f6e918a"><a href="#/script">11 · Bitcoin Script &amp; Lightning</a></h3>
+            <p data-i18n="ha5f3b931">Unlock coins opcode by opcode, cheat in a payment channel and route a payment through strangers.</p>
+            <p class="card-status" hidden data-i18n="h1798b3ba">Completed</p>
+          </article>
+          <article class="module-card" data-module="scaling">
+            <h3 data-i18n="hfbff37ba"><a href="#/scaling">12 · Scaling &amp; rollups</a></h3>
+            <p data-i18n="hc128a78e">Price a rollup batch, win a fraud proof by bisection and catch a block producer hiding data.</p>
+            <p class="card-status" hidden data-i18n="h1798b3ba">Completed</p>
+          </article>
+          <article class="module-card" data-module="security">
+            <h3 data-i18n="h3c1559f1"><a href="#/security">13 · Security lab</a></h3>
+            <p data-i18n="ha2e82b53">Triage wallet requests, audit buggy contracts, rob a lender through its oracle and design your own custody.</p>
+            <p class="card-status" hidden data-i18n="h1798b3ba">Completed</p>
+          </article>
         </div>
 
         <h2 data-i18n="h1dd6a17c">How it works</h2>
@@ -153,7 +168,7 @@
           <li data-i18n="h76e0edbf"><strong>Real cryptography</strong> — the demos run genuine SHA-256, ECDSA on secp256k1, Keccak-256, RIPEMD-160 and the BIP-39/32 wallet standards. They reproduce published test vectors, from Bitcoin’s genesis block hash to the accounts developer tools derive from a test phrase.</li>
           <li data-i18n="h15064c6b"><strong>Simulations you can steer</strong> — difficulty retargeting, double-spend races, the EIP-1559 fee market and AMM pools, each with charts you can hover, read by keyboard or open as a data table.</li>
           <li data-i18n="hbed5d205"><strong>Deep dives</strong> — optional expandable sections go from intuition to protocol detail: length-extension attacks, version rolling, Schnorr, flash loans, trusted setups and more.</li>
-          <li data-i18n="hf9f6f891"><strong>Quizzes</strong> — each module ends with a short check; score 70% or more to mark it complete, and your best score is remembered.</li>
+          <li data-i18n="h8b5949cc"><strong>Practice and quizzes</strong> — each module has calculation problems with fresh numbers and worked solutions, then a quiz; score 70% or more to mark it complete. A <a href="#/exam">final exam</a> draws on everything.</li>
           <li data-i18n="hb5729d18"><strong>Progress saved locally</strong> — your progress lives in your browser only.</li>
         </ul>
       </section>
@@ -264,7 +279,7 @@
           </p>
           <ul>
             <li data-i18n="he9883ea6"><strong>1982</strong> — Lamport, Shostak &amp; Pease formalize the <em>Byzantine generals problem</em>: how can independent parties agree when some of them may lie? Every blockchain is an answer to this question.</li>
-            <li data-i18n="h38b57230"><strong>1989</strong> — David Chaum’s DigiCash issues cryptographic e-cash — run by a company, which went bankrupt in 1998. Centralization was the single point of failure.</li>
+            <li data-i18n="hbce0cd1e"><strong>1989</strong> — David Chaum founds DigiCash to issue cryptographic e-cash. It is run by a company, which goes bankrupt in 1998: centralization was the single point of failure.</li>
             <li data-i18n="h81a3f7a2"><strong>1997</strong> — Adam Back’s <em>hashcash</em> makes email senders burn CPU time to deter spam: proof of work is born (you’ll meet it in Module 4).</li>
             <li data-i18n="h9c187dc7"><strong>1998</strong> — Wei Dai’s <em>b-money</em> and Nick Szabo’s <em>bit gold</em> sketch decentralized money, but neither has a working consensus mechanism.</li>
             <li data-i18n="ha86229b6"><strong>October 2008</strong> — the pseudonymous <em>Satoshi Nakamoto</em> publishes a nine-page whitepaper wiring all of these pieces together.</li>
@@ -312,6 +327,10 @@
             course focuses on public chains, because that’s where the novel engineering lives.
           </p>
         </details>
+
+        <h2 data-i18n="h6ad7bd48">Practice: work it out yourself</h2>
+        <p data-i18n="h056380d8">Fresh numbers every time. Try each problem on paper first; the hint and the worked solution are there when you need them.</p>
+        <div class="practice" data-practice="basics"></div>
 
         <h2 data-i18n="h7a155e4d">Check your understanding</h2>
         <form class="quiz" data-quiz="basics"></form>
@@ -633,6 +652,10 @@
           </p>
         </details>
 
+        <h2 data-i18n="h6ad7bd48">Practice: work it out yourself</h2>
+        <p data-i18n="h056380d8">Fresh numbers every time. Try each problem on paper first; the hint and the worked solution are there when you need them.</p>
+        <div class="practice" data-practice="hashing"></div>
+
         <h2 data-i18n="h7a155e4d">Check your understanding</h2>
         <form class="quiz" data-quiz="hashing"></form>
       </section>
@@ -670,6 +693,39 @@
           <p class="demo-note" data-i18n="hae43c245">
             On a real network you’d have to redo this repair work faster than thousands of honest miners
             extending the chain — and that’s exactly why old blocks are effectively permanent.
+          </p>
+        </div>
+
+        <h2 data-i18n="hea5ee4fa">When two miners win at once</h2>
+        <p data-i18n="h78390c45">
+          Blocks take seconds to cross the globe, so now and then two miners extend the same block at nearly the same moment. Both
+          blocks are valid, and the network briefly holds two versions of history. Each node keeps working on the one it saw
+          <em>first</em>, and switches as soon as the other has more work behind it. That switch is a
+          <strong>reorganization</strong>, and it can undo a payment you thought was confirmed.
+        </p>
+
+        <div class="demo-card">
+          <h2 data-i18n="hcd8f9790">Try it: fork the chain and force a reorg</h2>
+          <p data-i18n="hf991d30c">
+            You run a node close to miner A. Alice’s payment to you is in the mempool. Let the miners find blocks in any order
+            and follow what your node believes.
+          </p>
+          <div class="fork" id="fork-view"></div>
+          <div class="stat-grid">
+            <p><span class="stat-label" data-i18n="h70ff9baa">Your node follows</span><span id="fork-tip">–</span></p>
+            <p><span class="stat-label" data-i18n="h85c03c20">Alice’s payment</span><span id="fork-pay">–</span></p>
+            <p><span class="stat-label" data-i18n="had4a7463">Reorgs so far</span><span id="fork-reorgs">0</span></p>
+          </div>
+          <p class="demo-actions">
+            <button type="button" class="btn primary" id="fork-a" data-i18n="hec42c92f">Miner A finds a block</button>
+            <button type="button" class="btn primary" id="fork-b" data-i18n="h270987bc">Miner B finds a block</button>
+            <button type="button" class="btn ghost" id="fork-reset" data-i18n="h44c57abd">Reset</button>
+          </p>
+          <p class="verdict" id="fork-verdict" role="status"></p>
+          <p class="demo-note" data-i18n="h407359f5">
+            Try A, then B, B. Nobody cheated, yet your payment went from one confirmation back to zero. On Bitcoin, one-block
+            reorgs happen now and then and deeper ones are very rare, which is why merchants wait for a few blocks. Module 6 puts
+            exact odds on an attacker doing this deliberately.
           </p>
         </div>
 
@@ -776,6 +832,10 @@
             ordinary people can’t verify the chain, decentralization is a slogan.
           </p>
         </details>
+
+        <h2 data-i18n="h6ad7bd48">Practice: work it out yourself</h2>
+        <p data-i18n="h056380d8">Fresh numbers every time. Try each problem on paper first; the hint and the worked solution are there when you need them.</p>
+        <div class="practice" data-practice="blocks"></div>
 
         <h2 data-i18n="h7a155e4d">Check your understanding</h2>
         <form class="quiz" data-quiz="blocks"></form>
@@ -1024,6 +1084,10 @@
           </p>
         </details>
 
+        <h2 data-i18n="h6ad7bd48">Practice: work it out yourself</h2>
+        <p data-i18n="h056380d8">Fresh numbers every time. Try each problem on paper first; the hint and the worked solution are there when you need them.</p>
+        <div class="practice" data-practice="mining"></div>
+
         <h2 data-i18n="h7a155e4d">Check your understanding</h2>
         <form class="quiz" data-quiz="mining"></form>
       </section>
@@ -1107,17 +1171,12 @@
               <p class="demo-actions">
                 <button type="button" class="btn" id="curve-hide" data-i18n="h736c3660">Hide a random key</button>
                 <button type="button" class="btn primary" id="curve-crack" disabled data-i18n="hea107880">Brute-force it</button>
+                <button type="button" class="btn" id="curve-smart" disabled data-i18n="h3a506ea9">Baby steps, giant steps</button>
               </p>
               <p class="verdict" id="curve-verdict" role="status"></p>
             </div>
           </div>
-          <p class="demo-note" data-i18n="h7461962a">
-            Notice how the path leaps around unpredictably — that is what makes the reverse direction hard. Going
-            forward is cheap even for enormous <var>k</var>: “double-and-add” reaches a 256-bit key in a few hundred
-            steps. Going backward — the <strong>discrete logarithm problem</strong> — has no known shortcut; you just
-            try <var>k</var> = 1, 2, 3… On this curve that takes a blink. secp256k1 has about 1.16 × 10⁷⁷ points, so at
-            a billion billion tries per second the search would take ~10⁵¹ years.
-          </p>
+          <p class="demo-note" data-i18n="h318f7cac">Notice how the path leaps around unpredictably — that is what makes the reverse direction hard. Going forward is cheap even for enormous <var>k</var>: “double-and-add” reaches a 256-bit key in a few hundred steps. Going backward is the <strong>discrete logarithm problem</strong>. You can beat trying every <var>k</var>: the smarter attack stores √<var>n</var> “baby steps” and then takes √<var>n</var> “giant steps” until it hits one. But a square root is the best known for curves like this one, and for secp256k1 it still means about 2¹²⁸ steps — at a billion billion per second, some 10¹³ years. That is why a 256-bit key is said to give 128-bit security.</p>
         </div>
 
         <h2 data-i18n="hbc01ae35">From public key to address</h2>
@@ -1148,12 +1207,7 @@
             <button type="button" class="btn" id="addr-typo" data-i18n="h7ba6c933">Introduce a random typo</button>
           </p>
           <p class="verdict" id="addr-check-verdict" role="status"></p>
-          <p class="demo-note" data-i18n="h386e2497">
-            Why hash at all? It’s shorter, and a Bitcoin address keeps the public key itself off-chain until the first
-            time you spend. The checksums are one of the few mercies in this system: a typo gets your payment
-            <em>rejected</em> instead of sent into the void. Ethereum’s mixed-case checksum (EIP-55) arrived later and
-            is optional — an all-lowercase address carries no protection at all.
-          </p>
+          <p class="demo-note" data-i18n="hfbe94538">Why hash at all? It’s shorter, and a Bitcoin address keeps the public key itself off-chain until the first time you spend. (Taproot addresses, bc1p…, are the exception: they contain a public key directly.) The checksums are one of the few mercies in this system: a typo gets your payment <em>rejected</em> instead of sent into the void. Ethereum’s mixed-case checksum (EIP-55) arrived later and is optional — an all-lowercase address carries no protection at all.</p>
         </div>
 
         <h2 data-i18n="h2eeff000">Seed phrases: one secret, endless keys</h2>
@@ -1283,12 +1337,7 @@
             use a cleaner, linear equation. One big consequence: several keys can combine into one joint signature that
             looks exactly like a single person’s — cheaper multisig wallets, and more privacy.
           </p>
-          <p data-i18n="hbeb438f3">
-            One honest caveat about all of this: a large-scale quantum computer running Shor’s algorithm would break
-            both secp256k1 and P-256 (the sibling curve your browser’s Web Crypto uses in the signing demo above).
-            Post-quantum signature schemes already exist and chains can migrate to them; it’s a watched-but-distant
-            problem, and coins marketed today as “quantum-proof” are mostly marketing.
-          </p>
+          <p data-i18n="hd787552b">One honest caveat about all of this: a large-scale quantum computer running Shor’s algorithm would break both secp256k1 and P-256 (the sibling curve your browser’s Web Crypto uses in the signing demo above). Post-quantum signature schemes exist — the US standards body NIST published its first ones in 2024 — and chains can migrate to them, though their signatures are far larger; it’s a watched-but-distant problem, and coins marketed today as “quantum-proof” are mostly marketing.</p>
         </details>
         <details class="deep-dive">
           <summary data-i18n="hc54744e5">How coins actually get stolen</summary>
@@ -1310,6 +1359,10 @@
             it is.
           </p>
         </details>
+
+        <h2 data-i18n="h6ad7bd48">Practice: work it out yourself</h2>
+        <p data-i18n="h056380d8">Fresh numbers every time. Try each problem on paper first; the hint and the worked solution are there when you need them.</p>
+        <div class="practice" data-practice="keys"></div>
 
         <h2 data-i18n="h7a155e4d">Check your understanding</h2>
         <form class="quiz" data-quiz="keys"></form>
@@ -1451,13 +1504,7 @@
             <button type="button" class="btn" id="race-sim" data-i18n="hacd433b8">Simulate 10,000 attacks</button>
           </p>
           <p class="verdict" id="race-verdict" role="status"></p>
-          <p class="demo-note" data-i18n="h18bcbe6f">
-            Satoshi treated the attacker’s progress as a smooth Poisson process; the exact calculation (Meni Rosenfeld,
-            2012) shows the shortcut is slightly pessimistic at one or two confirmations but <em>optimistic</em> at the
-            depths that matter — for a 10% attacker and 6 confirmations it says 0.024% when the true risk is 0.059%. The
-            simulation plays the race block by block and agrees with the exact figure. At 50% or more, no number of
-            confirmations is safe: a majority attacker always catches up eventually.
-          </p>
+          <p class="demo-note" data-i18n="h7b2b1722">Satoshi treated the attacker’s progress as a smooth Poisson process; the exact calculation (Meni Rosenfeld, 2012) shows the shortcut is slightly pessimistic at a single confirmation but <em>optimistic</em> at the depths that matter — for a 10% attacker and 6 confirmations it says 0.024% when the true risk is 0.059%. The simulation plays the race block by block and agrees with the exact figure. At 50% or more, no number of confirmations is safe: a majority attacker always catches up eventually.</p>
         </div>
 
         <h2 data-i18n="h1f9d753d">Proof of work vs. proof of stake</h2>
@@ -1512,6 +1559,38 @@
             protocol <strong>slashes</strong> him — burning stake and forcibly ejecting him. Here he loses everything to
             keep it simple; on Ethereum the penalty starts small and scales with how many validators misbehave at the
             same time, up to the entire stake.
+          </p>
+        </div>
+
+        <h2 data-i18n="hd40485e3">Finality: when the vote is counted</h2>
+        <p data-i18n="h23db0c1c">
+          Ethereum adds something proof of work never had: a point where history is declared <strong>final</strong>. Validators
+          vote on checkpoints, and one that gathers two-thirds of all stake is locked in. Why two-thirds? Because two
+          conflicting checkpoints could both reach it only if at least one-third of the stake voted <em>twice</em> — and voting
+          twice is provable, so that third is destroyed.
+        </p>
+
+        <div class="demo-card">
+          <h2 data-i18n="h068dcab4">Try it: stall finality, then break it</h2>
+          <p>
+            <label for="fin-off"><span data-i18n="h8f36be4f">Stake that is offline:</span> <output id="fin-off-out" for="fin-off"></output></label>
+            <input type="range" id="fin-off" min="0" max="60" value="10">
+          </p>
+          <p>
+            <label for="fin-byz"><span data-i18n="h9e35dfbd">Stake that votes for both sides:</span> <output id="fin-byz-out" for="fin-byz"></output></label>
+            <input type="range" id="fin-byz" min="0" max="60" value="0">
+          </p>
+          <p>
+            <label for="fin-split"><span data-i18n="h8da598f3">Honest stake cut off on side B by a network split:</span> <output id="fin-split-out" for="fin-split"></output></label>
+            <input type="range" id="fin-split" min="0" max="50" value="0">
+          </p>
+          <div class="fin-bars" id="fin-bars"></div>
+          <p class="verdict" id="fin-verdict" role="status"></p>
+          <p class="demo-note" data-i18n="h7ad5311d">
+            Push the offline stake past one-third: blocks continue but nothing becomes final. Ethereum then slowly drains
+            absent validators until the rest are two-thirds again (the “inactivity leak”). Now set offline to 0, split the
+            network 50/50 and raise the double voters: at one-third, both sides finalize, and the evidence to slash them is
+            already public.
           </p>
         </div>
 
@@ -1614,6 +1693,10 @@
           </p>
         </details>
 
+        <h2 data-i18n="h6ad7bd48">Practice: work it out yourself</h2>
+        <p data-i18n="h056380d8">Fresh numbers every time. Try each problem on paper first; the hint and the worked solution are there when you need them.</p>
+        <div class="practice" data-practice="consensus"></div>
+
         <h2 data-i18n="h7a155e4d">Check your understanding</h2>
         <form class="quiz" data-quiz="consensus"></form>
       </section>
@@ -1667,7 +1750,7 @@
           <pre class="contract-code" aria-label="Token contract source code">contract LabToken {
   mapping(address =&gt; uint) balances;
 
-  function transfer(address to, uint amount) {
+  function transfer(address to, uint amount) public {
     require(balances[msg.sender] &gt;= amount, "insufficient balance");
     balances[msg.sender] -= amount;
     balances[to] += amount;
@@ -1848,12 +1931,7 @@
           <p class="verdict" id="bf-verdict" role="status"></p>
           <div class="chart" id="bf-fee-chart"></div>
           <div class="chart" id="bf-fill-chart"></div>
-          <p class="demo-note" data-i18n="hfc7232b9">
-            Ten full blocks multiply the base fee by 1.125¹⁰ ≈ 3.2× — about two minutes of 12-second blocks — and an
-            empty stretch brings it back down just as fast. Blocks here have a 30 M gas limit (target 15 M), the value
-            Ethereum used for most of 2021–2024; validators have since voted the limit higher. Burned ETH is gone for
-            good: in busy periods the burn has outpaced new issuance, briefly shrinking ETH’s total supply.
-          </p>
+          <p class="demo-note" data-i18n="h0ff4883b">Ten full blocks multiply the base fee by 1.125¹⁰ ≈ 3.2× — about two minutes of 12-second blocks — and an empty stretch brings it back down just as fast. Blocks here have a 30 M gas limit (target 15 M), the value Ethereum used for most of 2021–2024; validators have since raised it, to 60 M by the end of 2025. Burned ETH is gone for good: in busy periods the burn has outpaced new issuance, briefly shrinking ETH’s total supply.</p>
         </div>
 
         <div class="demo-card">
@@ -2025,6 +2103,10 @@
           </p>
         </details>
 
+        <h2 data-i18n="h6ad7bd48">Practice: work it out yourself</h2>
+        <p data-i18n="h056380d8">Fresh numbers every time. Try each problem on paper first; the hint and the worked solution are there when you need them.</p>
+        <div class="practice" data-practice="ethereum"></div>
+
         <h2 data-i18n="h7a155e4d">Check your understanding</h2>
         <form class="quiz" data-quiz="ethereum"></form>
       </section>
@@ -2111,7 +2193,7 @@
   mapping(uint =&gt; address) public ownerOf;     // each token → one owner
   mapping(uint =&gt; string)  public tokenURI;    // each token → a link to its art
 
-  function transferFrom(address from, address to, uint id) {
+  function transferFrom(address from, address to, uint id) public {
     require(ownerOf[id] == msg.sender, "not the owner");
     ownerOf[id] = to;
     emit Transfer(from, to, id);
@@ -2257,6 +2339,10 @@
             wallets and marketplaces know how to talk to a contract they’ve never seen before.
           </p>
         </details>
+
+        <h2 data-i18n="h6ad7bd48">Practice: work it out yourself</h2>
+        <p data-i18n="h056380d8">Fresh numbers every time. Try each problem on paper first; the hint and the worked solution are there when you need them.</p>
+        <div class="practice" data-practice="nft"></div>
 
         <h2 data-i18n="h7a155e4d">Check your understanding</h2>
         <form class="quiz" data-quiz="nft"></form>
@@ -2472,6 +2558,10 @@
           </ul>
         </details>
 
+        <h2 data-i18n="h6ad7bd48">Practice: work it out yourself</h2>
+        <p data-i18n="h056380d8">Fresh numbers every time. Try each problem on paper first; the hint and the worked solution are there when you need them.</p>
+        <div class="practice" data-practice="defi"></div>
+
         <h2 data-i18n="h7a155e4d">Check your understanding</h2>
         <form class="quiz" data-quiz="defi"></form>
       </section>
@@ -2638,8 +2728,608 @@
           </p>
         </details>
 
+        <h2 data-i18n="h6ad7bd48">Practice: work it out yourself</h2>
+        <p data-i18n="h056380d8">Fresh numbers every time. Try each problem on paper first; the hint and the worked solution are there when you need them.</p>
+        <div class="practice" data-practice="zk"></div>
+
         <h2 data-i18n="h7a155e4d">Check your understanding</h2>
         <form class="quiz" data-quiz="zk"></form>
+      </section>
+
+      <!-- ============================== MODULE 11 ============================== -->
+      <section id="script" class="view" hidden>
+        <p class="kicker" data-i18n="h475ef0a6">Module 11</p>
+        <h1 data-i18n="h896d316d">Bitcoin Script &amp; Lightning</h1>
+        <p class="lede" data-i18n="h87958a75">
+          Bitcoin has a programming language too. It is deliberately tiny — no loops, no stored state — yet it is enough to
+          build shared vaults, refunds that trigger by themselves, and a payment network that settles in milliseconds.
+        </p>
+
+        <h2 data-i18n="h18fa5001">Every coin is locked by a small program</h2>
+        <p data-i18n="h3523dba6">
+          In Module 6 you spent UTXOs “owned by Alice”. The chain knows nothing about Alice. Each output carries a
+          <strong>locking script</strong>, and whoever supplies data that makes the script finish with <em>true</em> may spend
+          it. That data is the <strong>unlocking script</strong> (or witness). Every node runs the two together, on a stack,
+          before accepting the transaction.
+        </p>
+
+        <div class="demo-card">
+          <h2 data-i18n="h1281eb07">Try it: unlock a coin, one opcode at a time</h2>
+          <p data-i18n="h5b97866e">Choose a lock and who tries to open it, then step through. The hashes and signatures are real.</p>
+          <div class="duo">
+            <p>
+              <label for="sc-lock" data-i18n="h7dabd31b">Locking script</label>
+              <select id="sc-lock">
+                <option value="p2pkh" data-i18n="h5dfcd063">Pay to a public key hash</option>
+                <option value="multisig" data-i18n="hf84330aa">2-of-3 multisig</option>
+                <option value="htlc" data-i18n="h61894fec">Hash time-locked contract (HTLC)</option>
+              </select>
+            </p>
+            <p>
+              <label for="sc-unlock" data-i18n="h9172d285">Who tries to spend it</label>
+              <select id="sc-unlock"></select>
+            </p>
+          </div>
+          <div class="evm-layout">
+            <ol class="evm-code script-code" id="sc-code" aria-label="Script" data-i18n-attr="aria-label:aee6d6afa"></ol>
+            <div class="evm-state">
+              <p class="hash-label" data-i18n="h9ca50dc6">Stack (top first)</p>
+              <ol class="evm-stack" id="sc-stack" aria-label="Stack" data-i18n-attr="aria-label:a83e5a0d3"></ol>
+            </div>
+          </div>
+          <p class="demo-actions">
+            <button type="button" class="btn primary" id="sc-step" data-i18n="hdc416e10">Step</button>
+            <button type="button" class="btn" id="sc-run" data-i18n="h45d2e173">Run to the end</button>
+            <button type="button" class="btn ghost" id="sc-reset" data-i18n="h44c57abd">Reset</button>
+          </p>
+          <p class="verdict" id="sc-verdict" role="status"></p>
+          <p class="demo-note" data-i18n="h0b05b6ea">
+            Watch the first lock: <code>OP_HASH160</code> and <code>OP_EQUALVERIFY</code> check that the spender’s key is the
+            one the coin was sent to; only then does <code>OP_CHECKSIG</code> test the signature. In the multisig, the extra 0
+            at the start feeds a famous bug: <code>OP_CHECKMULTISIG</code> has always removed one item too many, and since
+            fixing it would be a hard fork, everyone simply supplies a dummy.
+          </p>
+        </div>
+
+        <h2 data-i18n="h1dc5521f">Payment channels: thousands of payments, two transactions</h2>
+        <p data-i18n="h0ba17e8a">
+          A coffee doesn’t need ten thousand computers to witness it. Alice and Bob can lock coins in a 2-of-2 multisig (the
+          <strong>funding transaction</strong>) and then pay each other by re-signing how that coin will be split. Each new
+          split is a valid Bitcoin transaction that they simply don’t broadcast. Only opening and closing touch the chain.
+        </p>
+        <p data-i18n="h6f11fc25">
+          The danger is obvious: old splits are valid too. So with each update both sides hand over a
+          <strong>revocation secret</strong> for the previous one. Broadcast a revoked split, and your payout is delayed long
+          enough for the other side to use that secret and take <em>everything</em>.
+        </p>
+
+        <div class="demo-card">
+          <h2 data-i18n="hae93d5c5">Try it: open a channel, then try to cheat</h2>
+          <div class="stat-grid">
+            <p><span class="stat-label" data-i18n="hd4eef64f">Alice’s side</span><span id="ch-alice">–</span></p>
+            <p><span class="stat-label" data-i18n="hed519748">Bob’s side</span><span id="ch-bob">–</span></p>
+            <p><span class="stat-label" data-i18n="h48820a81">Payments made</span><span id="ch-payments">0</span></p>
+            <p><span class="stat-label" data-i18n="h3af51141">On-chain transactions</span><span id="ch-onchain">1</span></p>
+          </div>
+          <p class="vote-bar" aria-hidden="true"><span class="vote-honest" id="ch-bar-a"></span><span class="ch-bar-b" id="ch-bar-b"></span></p>
+          <p class="demo-actions">
+            <button type="button" class="btn primary" id="ch-pay" data-i18n="hd7282384">Alice pays Bob 10,000 sats</button>
+            <button type="button" class="btn" id="ch-back" data-i18n="h3e5f66f8">Bob pays Alice 5,000 sats</button>
+          </p>
+          <div class="table-wrap">
+            <table>
+              <caption data-i18n="h51e2b83e">Signed channel states</caption>
+              <thead><tr><th scope="col" data-i18n="ha7250206">State</th><th scope="col" data-i18n="h35318264">Alice</th><th scope="col" data-i18n="hda6645f6">Bob</th><th scope="col" data-i18n="hbae7d5be">Status</th></tr></thead>
+              <tbody id="ch-states"></tbody>
+            </table>
+          </div>
+          <p class="check-inline"><label><input type="checkbox" id="ch-watch" checked> <span data-i18n="h12378e91">Bob (or a watchtower he hired) is watching the chain</span></label></p>
+          <p class="demo-actions">
+            <button type="button" class="btn" id="ch-close" data-i18n="h520a4f28">Close together</button>
+            <button type="button" class="btn" id="ch-cheat" data-i18n="h4cc73475">Alice broadcasts state 0</button>
+            <button type="button" class="btn ghost" id="ch-reset" data-i18n="h44c57abd">Reset</button>
+          </p>
+          <p class="verdict" id="ch-verdict" role="status"></p>
+          <p class="demo-note" data-i18n="h486dc126">
+            The punishment only works if someone notices in time — the delay is typically one day to two weeks. That is the
+            real cost of Lightning: you, or a watchtower acting for you, must check the chain now and then. (Mining fees and
+            the small reserve each side must keep are left out here.)
+          </p>
+        </div>
+
+        <h2 data-i18n="hd0dc6ee4">From channels to a network: HTLCs</h2>
+        <p data-i18n="h3af7b5ff">
+          Alice has no channel with Dave, but Alice–Bob, Bob–Carol and Carol–Dave exist. She can pay through them without
+          trusting anyone, thanks to the third script above. Dave picks a secret and gives Alice its hash. Each hop then
+          promises: “I pay you if you show me the secret behind this hash before the deadline; otherwise I get a refund.”
+          Dave reveals the secret to get paid, and that same secret unlocks every hop back to Alice.
+        </p>
+
+        <div class="demo-card">
+          <h2 data-i18n="h1483810c">Try it: route a payment through strangers</h2>
+          <fieldset class="choice-row">
+            <legend data-i18n="hd208fde7">What happens</legend>
+            <label><input type="radio" name="route-mode" value="ok" checked> <span data-i18n="h4c07db4c">Everyone cooperates</span></label>
+            <label><input type="radio" name="route-mode" value="refuse"> <span data-i18n="hd8f48757">Dave never reveals the secret</span></label>
+            <label><input type="radio" name="route-mode" value="offline"> <span data-i18n="hbf8551aa">Bob falls asleep at the wrong moment</span></label>
+          </fieldset>
+          <p class="hash-label" data-i18n="h03f31ec6">Payment hash (public):</p>
+          <output class="hash-box small" id="route-hash"></output>
+          <ol class="route" id="route-hops"></ol>
+          <p class="re-narration" id="route-narration" role="status"></p>
+          <p class="demo-actions">
+            <button type="button" class="btn primary" id="route-step" data-i18n="h5500eef9">Next step</button>
+            <button type="button" class="btn ghost" id="route-reset" data-i18n="h44c57abd">Reset</button>
+          </p>
+          <p class="verdict" id="route-verdict"></p>
+          <p class="demo-note" data-i18n="h5d6d9a6c">
+            Look at the deadlines: they shrink toward Dave. Each middleman must always have time left to claim from the hop
+            before once the hop after has claimed from them. Bob asleep shows what happens when that margin is wasted. Newer
+            channels replace the shared hash with adaptor signatures (PTLCs), so that hops can’t be linked by it.
+          </p>
+        </div>
+
+        <aside class="takeaways" aria-labelledby="script-takeaways">
+          <h2 id="script-takeaways" data-i18n="hefa0357b">Key takeaways</h2>
+          <ul>
+            <li data-i18n="hdb777771">A bitcoin is locked by a <strong>script</strong>, not by a name; whoever makes it evaluate to true can spend it.</li>
+            <li data-i18n="hdb29b60b">Script has no loops and no memory between runs, so every node can bound the cost of checking it <strong>without gas</strong>.</li>
+            <li data-i18n="h626fcd8b">A channel turns many payments into two on-chain transactions; <strong>revocation</strong> makes cheating with an old state cost everything.</li>
+            <li data-i18n="hd3aa9ca3">HTLCs make a multi-hop payment <strong>all or nothing</strong>, as long as each hop has a later deadline than the next.</li>
+          </ul>
+        </aside>
+
+        <h2 data-i18n="heb4d3e97">Go deeper</h2>
+        <details class="deep-dive">
+          <summary data-i18n="h7641e9d4">SegWit and Taproot: moving, then hiding, the script</summary>
+          <p data-i18n="hc66353c3">
+            Before 2017, signatures were part of the data hashed into a transaction’s ID, and a third party could tweak a
+            signature’s encoding without invalidating it. The payment stayed the same but the ID changed
+            (<strong>malleability</strong>), which broke any contract that referred to an unconfirmed transaction — like a
+            channel’s refund. <strong>SegWit</strong> moved signatures into a separate witness that the ID doesn’t cover.
+            Without it, Lightning as deployed would not work.
+          </p>
+          <p data-i18n="hc5485468">
+            <strong>Taproot</strong> (2021) goes further. An output is a single public key that secretly commits to a Merkle
+            tree of scripts. If all parties agree, they sign with the combined key and the spend looks like any ordinary
+            payment. If they don’t, one of them reveals just the one script branch being used, with a Merkle proof (Module 2),
+            and the other branches stay private.
+          </p>
+        </details>
+        <details class="deep-dive">
+          <summary data-i18n="hcb8ba478">What limits Lightning</summary>
+          <ul>
+            <li data-i18n="h7a4c4b58"><strong>Inbound liquidity</strong> — you can only receive as much as the other side of your channels holds. A fresh wallet with one self-funded channel can’t be paid at all.</li>
+            <li data-i18n="h38970e2f"><strong>Routing</strong> — a sender knows channel sizes but not how they are currently split, so finding a path involves trial and error, especially for large amounts.</li>
+            <li data-i18n="h080ba509"><strong>Being online</strong> — receiving needs a live node or a service provider, and watching for fraud is a permanent duty.</li>
+            <li data-i18n="hb2462f74"><strong>On-chain cost</strong> — opening and closing still pay Bitcoin fees, so tiny channels are uneconomic when fees are high.</li>
+          </ul>
+        </details>
+        <details class="deep-dive">
+          <summary data-i18n="h009150f9">Time as a building block: four kinds of lock</summary>
+          <p data-i18n="h99a2087d">
+            <code>nLockTime</code> makes a whole transaction invalid before a height or date, and
+            <code>OP_CHECKLOCKTIMEVERIFY</code> lets an <em>output</em> demand it. <code>nSequence</code> and
+            <code>OP_CHECKSEQUENCEVERIFY</code> do the same relative to when the coin was confirmed. Absolute locks suit
+            HTLC deadlines and inheritance plans (“my heirs may spend after 2035”); relative locks give a channel its
+            “wait 144 blocks, in case this state was revoked” window.
+          </p>
+        </details>
+
+        <h2 data-i18n="h6ad7bd48">Practice: work it out yourself</h2>
+        <p data-i18n="h056380d8">Fresh numbers every time. Try each problem on paper first; the hint and the worked solution are there when you need them.</p>
+        <div class="practice" data-practice="script"></div>
+
+        <h2 data-i18n="h7a155e4d">Check your understanding</h2>
+        <form class="quiz" data-quiz="script"></form>
+      </section>
+
+      <!-- ============================== MODULE 12 ============================== -->
+      <section id="scaling" class="view" hidden>
+        <p class="kicker" data-i18n="h0223cc8a">Module 12</p>
+        <h1 data-i18n="h3d6afc82">Scaling: rollups &amp; data availability</h1>
+        <p class="lede" data-i18n="h88888b1f">
+          Module 1 promised an answer to the trilemma. Here it is, taken apart: do the work elsewhere, prove it was done right,
+          and make sure nobody can hide the data.
+        </p>
+
+        <h2 data-i18n="h2a364b1b">Sharing one expensive ride</h2>
+        <p data-i18n="h9a9531a7">
+          A rollup executes transactions on its own server or servers and posts two things to Ethereum: the compressed
+          transaction data and a claim about the resulting state. Posting has a <strong>fixed cost</strong> that the whole
+          batch shares, and a <strong>data cost</strong> for every byte. Fill the batch and the first almost vanishes; what is
+          left is the price of data. That is why, in March 2024, Ethereum gave rollups a separate, cheaper lane:
+          <strong>blobs</strong>, which nodes delete after about 18 days.
+        </p>
+
+        <div class="demo-card">
+          <h2 data-i18n="h935567c6">Try it: what does a rollup transaction cost?</h2>
+          <div class="duo">
+            <p>
+              <label for="ro-type" data-i18n="h6224e8d6">Rollup type</label>
+              <select id="ro-type">
+                <option value="200000" data-i18n="h42d740c5">Optimistic (~200,000 gas per batch)</option>
+                <option value="500000" data-i18n="h7378f6c4">ZK, verifies a proof (~500,000 gas per batch)</option>
+              </select>
+            </p>
+            <p>
+              <label for="ro-data" data-i18n="h7694618e">Where the data goes</label>
+              <select id="ro-data">
+                <option value="calldata" data-i18n="h3a382131">Calldata (kept forever)</option>
+                <option value="blob" data-i18n="hd7a226d9">Blobs (deleted after ~18 days)</option>
+              </select>
+            </p>
+            <p>
+              <label for="ro-batch"><span data-i18n="haeb0b27a">Transactions per batch:</span> <output id="ro-batch-out" for="ro-batch"></output></label>
+              <input type="range" id="ro-batch" min="0" max="50" value="20">
+            </p>
+            <p>
+              <label for="ro-gas"><span data-i18n="hed9ea677">Ethereum gas price:</span> <output id="ro-gas-out" for="ro-gas"></output></label>
+              <input type="range" id="ro-gas" min="1" max="100" value="20">
+            </p>
+          </div>
+          <div class="stat-grid">
+            <p><span class="stat-label" data-i18n="hb8c05136">Token transfer on Ethereum</span><span id="ro-l1">–</span></p>
+            <p><span class="stat-label" data-i18n="h58f5cdde">Same transfer on the rollup</span><span id="ro-l2">–</span></p>
+            <p><span class="stat-label" data-i18n="h2749e840">Cheaper by</span><span id="ro-ratio">–</span></p>
+            <p><span class="stat-label" data-i18n="he8bce261">Share of the fee that is data</span><span id="ro-share">–</span></p>
+          </div>
+          <div class="chart" id="ro-chart"></div>
+          <p class="demo-note" data-i18n="he44b68ac">
+            Assumptions: 120 bytes per transfer after compression, ETH at $3,000, blob data at 1% of the gas price, and no
+            charge for the rollup’s own computing or profit. Real batches vary, and the blob fee is a market of its own that
+            has ranged from almost nothing to more than the gas price. The shape is what matters: the curve falls with batch
+            size, then hits a floor set by the cost of data.
+          </p>
+        </div>
+
+        <h2 data-i18n="h49b76764">Catching a lie without redoing the work</h2>
+        <p data-i18n="h3f77f485">
+          An optimistic rollup’s claim is accepted unless someone objects within about a week. Suppose you do object: you
+          re-ran a billion steps and got a different result. Ethereum can’t re-run a billion steps to see who is right — but it
+          doesn’t have to. You and the rollup agree on the start and disagree on the end, so there is a <em>first</em> step where you
+          part ways. Compare the midpoint, keep the half that contains the disagreement, repeat. Thirty rounds turn a billion
+          steps into one, and Ethereum runs just that one.
+        </p>
+
+        <div class="demo-card">
+          <h2 data-i18n="hcce22f5c">Try it: win a fraud proof</h2>
+          <p data-i18n="h0996a637">
+            The sequencer ran a 64-step program and cheated in exactly one step. Your node has the honest values. Narrow the
+            dispute down to the bad step.
+          </p>
+          <div class="trace-bar" id="fp-bar" role="img" aria-label="Disputed range" data-i18n-attr="aria-label:ad96f0396"></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col" data-i18n="h921b4ba3">After step</th><th scope="col" data-i18n="h374bb7a1">Sequencer claims</th><th scope="col" data-i18n="h677cbd46">Your node says</th></tr></thead>
+              <tbody id="fp-rows"></tbody>
+            </table>
+          </div>
+          <p class="stat" id="fp-question" role="status"></p>
+          <p class="demo-actions">
+            <button type="button" class="btn primary" id="fp-later" data-i18n="h934f16f9">We agree here: the lie comes later</button>
+            <button type="button" class="btn primary" id="fp-earlier" data-i18n="hd1c3d0e3">We differ here: the lie came earlier</button>
+            <button type="button" class="btn ghost" id="fp-reset" data-i18n="heb7aa5b4">New dispute</button>
+          </p>
+          <p class="verdict" id="fp-verdict"></p>
+          <p class="demo-note" data-i18n="h1a4f246b">
+            Both sides post a bond, and the loser forfeits it, so lying and frivolous challenges both cost money. Notice what
+            the scheme needs: only <strong>one</strong> honest challenger anywhere in the world, but that one must be able to
+            get the data and re-run it. A ZK rollup skips the game entirely by proving every batch up front (Module 10).
+          </p>
+        </div>
+
+        <h2 data-i18n="hbe56c815">The data availability problem</h2>
+        <p data-i18n="h19cd48cf">
+          Everything above collapses if the operator posts a state claim but <em>withholds the data</em>. Nobody can compute the
+          honest answer, so nobody can object, and users can’t prove their balances to leave. How can a small node be sure
+          that a large block was published in full, without downloading it?
+        </p>
+        <p data-i18n="he245a5d0">
+          Checking a few random pieces isn’t enough: hiding one single piece would almost never be noticed. The trick is
+          <strong>erasure coding</strong>, the maths that lets a scratched CD play. Extend the data to twice its size so that
+          <em>any half</em> of the pieces rebuilds the whole. Now hiding even one byte means hiding more than half of the
+          pieces, and random checks find that almost at once.
+        </p>
+
+        <div class="demo-card">
+          <h2 data-i18n="h1f26ac17">Try it: sample a block for missing data</h2>
+          <div class="duo">
+            <p>
+              <label for="da-mode" data-i18n="h014df8cb">The block producer</label>
+              <select id="da-mode">
+                <option value="one" data-i18n="hb5f027b5">hides 1 piece (no erasure coding)</option>
+                <option value="half" data-i18n="h5a8522ba">hides data from an erasure-coded block (129 of 256)</option>
+                <option value="honest" data-i18n="hfe1ad9c5">publishes everything</option>
+              </select>
+            </p>
+            <p>
+              <label for="da-samples"><span data-i18n="h704e4709">Random pieces each node requests:</span> <output id="da-samples-out" for="da-samples"></output></label>
+              <input type="range" id="da-samples" min="1" max="40" value="8">
+            </p>
+          </div>
+          <div class="da-grid" id="da-grid" role="img" aria-labelledby="da-status"></div>
+          <p class="demo-actions">
+            <button type="button" class="btn primary" id="da-sample" data-i18n="h86492db3">Sample once</button>
+            <button type="button" class="btn" id="da-many" data-i18n="h03f40f0c">Let 1,000 nodes sample</button>
+          </p>
+          <p class="stat" id="da-odds"></p>
+          <p class="verdict" id="da-status" role="status"></p>
+          <p class="demo-note" data-i18n="h60faad10">
+            Ethereum has used this idea since the Fusaka upgrade of December 2025 (<strong>PeerDAS</strong>): blobs are
+            extended, cut into 128 columns, and an ordinary node keeps and checks only a few of them. That lets blob capacity
+            grow without every node downloading every blob. KZG commitments prove that each piece really belongs to the block.
+          </p>
+        </div>
+
+        <h2 data-i18n="h31860b36">Same word, different trust</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><td></td><th scope="col" data-i18n="h9cfb2c3d">If the operator lies</th><th scope="col" data-i18n="hdaa31385">If the operator hides data</th><th scope="col" data-i18n="ha94cbc07">Leaving takes</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-i18n="heca21342">Optimistic rollup</th><td data-i18n="he97dc0d0">One honest challenger stops it</td><td data-i18n="hb137cd50">Can’t: the data is on Ethereum</td><td data-i18n="h03152957">~7 days</td></tr>
+              <tr><th scope="row" data-i18n="h329d0480">ZK rollup</th><td data-i18n="h8615ace3">The false proof is rejected</td><td data-i18n="hb137cd50">Can’t: the data is on Ethereum</td><td data-i18n="h197b44aa">Minutes to hours</td></tr>
+              <tr><th scope="row" data-i18n="h91a47da7">Validium</th><td data-i18n="h8615ace3">The false proof is rejected</td><td data-i18n="heeddd1d4">Funds can be frozen</td><td data-i18n="h197b44aa">Minutes to hours</td></tr>
+              <tr><th scope="row" data-i18n="h5312dade">Sidechain</th><td data-i18n="h9a2982ea">Its own validators must be honest</td><td data-i18n="h9a2982ea">Its own validators must be honest</td><td data-i18n="he1f00cd2">Depends on its bridge</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n="h00f146f5">
+          Many rollups also keep <strong>training wheels</strong>: a single company runs the sequencer, and a small council can
+          upgrade the contracts. The first can delay you; the second could, in principle, take everything. Before moving money
+          to a “layer 2”, find out who holds the upgrade keys and how long you would have to leave.
+        </p>
+
+        <aside class="takeaways" aria-labelledby="scaling-takeaways">
+          <h2 id="scaling-takeaways" data-i18n="hefa0357b">Key takeaways</h2>
+          <ul>
+            <li data-i18n="hd277e845">A rollup spreads a fixed cost over a batch, so its fees end up being set by the price of <strong>data</strong>.</li>
+            <li data-i18n="h4cf6a42f">Bisection shrinks a dispute over <var>n</var> steps to one step in <strong>log₂(<var>n</var>)</strong> rounds.</li>
+            <li data-i18n="h0e242f20">Proofs are useless if data is hidden; <strong>erasure coding plus random sampling</strong> lets small nodes check that it isn’t.</li>
+            <li data-i18n="h712e5a25">“Layer 2” covers very different trust models: ask who can lie, who can hide data and who can change the rules.</li>
+          </ul>
+        </aside>
+
+        <h2 data-i18n="heb4d3e97">Go deeper</h2>
+        <details class="deep-dive">
+          <summary data-i18n="h3f729ff4">Bridges: why they keep getting robbed</summary>
+          <p data-i18n="h93fd5689">
+            Chains can’t see each other. A bridge locks a token on one chain and issues a claim to it on another, so the locked
+            pile only needs one false message to be emptied. The question is always who vouches for the message. A
+            <strong>multisig bridge</strong> trusts a handful of signers: Ronin lost about $625M in 2022 after attackers
+            obtained five of nine keys. A <strong>light-client bridge</strong> has a contract verify the other chain’s
+            consensus itself. A rollup’s <strong>native bridge</strong> relies on the rollup’s own proof, which is why it is
+            the slow but safe way home; “fast” bridges lend you the money and carry the wait for a fee.
+          </p>
+        </details>
+        <details class="deep-dive">
+          <summary data-i18n="hf2b85d9c">Sequencers, ordering and forced inclusion</summary>
+          <p data-i18n="h44d368aa">
+            Most rollups have a single <strong>sequencer</strong> that orders transactions. It confirms them in under a second,
+            but that confirmation is a promise, not finality: only the batch posted to Ethereum counts. A sequencer can’t forge
+            your signature, but it can ignore you or profit from ordering (Module 6). The safeguard is <strong>forced
+            inclusion</strong>: submit your transaction through a contract on Ethereum and the rollup must process it within a
+            set time, or stop altogether.
+          </p>
+        </details>
+        <details class="deep-dive">
+          <summary data-i18n="h8dfbeb20">Why not simply make blocks bigger?</summary>
+          <p data-i18n="h4c54b905">
+            Up to a point, chains do: Ethereum’s validators raised the gas limit from 30 to 60 million during 2025. But every
+            node must download, execute and store the result within a slot, forever. Costs that grow with total use push home
+            operators out, and then users must trust whoever is left. Rollups change the shape of the problem: with sampling and
+            validity proofs, the work of <em>checking</em> grows far more slowly than the work being checked.
+          </p>
+        </details>
+
+        <h2 data-i18n="h6ad7bd48">Practice: work it out yourself</h2>
+        <p data-i18n="h056380d8">Fresh numbers every time. Try each problem on paper first; the hint and the worked solution are there when you need them.</p>
+        <div class="practice" data-practice="scaling"></div>
+
+        <h2 data-i18n="h7a155e4d">Check your understanding</h2>
+        <form class="quiz" data-quiz="scaling"></form>
+      </section>
+
+      <!-- ============================== MODULE 13 ============================== -->
+      <section id="security" class="view" hidden>
+        <p class="kicker" data-i18n="h8f67cd76">Module 13</p>
+        <h1 data-i18n="h42311009">Security lab</h1>
+        <p class="lede" data-i18n="hefa50aa0">
+          You know how the machinery works. Now think like someone trying to break it — as a wallet user, a contract auditor,
+          a protocol designer and the keeper of your own keys.
+        </p>
+
+        <h2 data-i18n="h06d16766">Your signature is the last line of defense</h2>
+        <p data-i18n="h75b219c2">
+          On a blockchain nobody reverses a mistake, so attackers rarely attack cryptography; they get <em>you</em> to sign.
+          Three questions catch nearly all of it. <strong>Where</strong> did this request come from? <strong>What</strong>
+          exactly does it allow, for how much and for how long? And <strong>can I read it</strong> on a screen the attacker
+          doesn’t control?
+        </p>
+
+        <div class="demo-card">
+          <h2 data-i18n="hbfb107bc">Try it: sign or reject?</h2>
+          <p data-i18n="h7e2e286a">Eight requests land in your wallet. Some are fine. Rejecting everything isn’t a winning strategy either.</p>
+          <p class="stat-line" id="sg-count"></p>
+          <div class="sign-card" id="sg-card"></div>
+          <p class="demo-actions">
+            <button type="button" class="btn" id="sg-sign" data-i18n="h8b3d8d66">Sign</button>
+            <button type="button" class="btn" id="sg-reject" data-i18n="h2b03b592">Reject</button>
+            <button type="button" class="btn primary" id="sg-next" hidden data-i18n="hfc96346f">Next request</button>
+            <button type="button" class="btn ghost" id="sg-reset" data-i18n="h51dd91dc">Start over</button>
+          </p>
+          <p class="verdict" id="sg-verdict" role="status"></p>
+        </div>
+
+        <h2 data-i18n="he4159403">Read code like an auditor</h2>
+        <p data-i18n="hb5621b0c">
+          Contracts are public and hold money, so every bug is a bounty for whoever finds it first. Auditors don’t read for
+          what the code does; they ask what each line <em>assumes</em> — about who is calling, in what order, with which
+          values — and then break the assumption.
+        </p>
+
+        <div class="demo-card">
+          <h2 data-i18n="h3880cc62">Try it: find the vulnerable line</h2>
+          <p class="proof-picker">
+            <label for="bug-pick" data-i18n="h5a0ba3bb">Contract</label>
+            <select id="bug-pick"></select>
+          </p>
+          <p id="bug-intro"></p>
+          <div class="contract-code bug-code" id="bug-code" role="group" aria-label="Contract source: choose a line" data-i18n-attr="aria-label:a6a97399a"></div>
+          <p class="verdict" id="bug-verdict" role="status"></p>
+          <div id="bug-fix-wrap" hidden>
+            <p class="hash-label" data-i18n="hbac617ba">One way to fix it:</p>
+            <pre class="contract-code" id="bug-fix"></pre>
+          </div>
+          <p class="stat-line" id="bug-score"></p>
+        </div>
+
+        <h2 data-i18n="h4fa9d4d1">When every line is right and the design is wrong</h2>
+        <p data-i18n="h4ae8b224">
+          Some of the largest DeFi losses had no coding error at all. A lending protocol must know what collateral is worth,
+          and the easiest place to look is the current price in a liquidity pool. But you moved that price yourself in
+          Module 9, and a flash loan lets anyone move it with borrowed millions. Put the two together and you can borrow
+          against a price you invented.
+        </p>
+
+        <div class="demo-card">
+          <h2 data-i18n="h96a39c88">Try it: rob a lender through its oracle</h2>
+          <p data-i18n="he20f7de5">
+            The attacker flash-borrows USDC, buys ETH from a pool of 100 ETH and 300,000 USDC, deposits that ETH as collateral,
+            borrows 75% of its “value” and walks away.
+          </p>
+          <fieldset class="choice-row">
+            <legend data-i18n="h639315fd">The lender reads its price from…</legend>
+            <label><input type="radio" name="or-mode" value="spot" checked> <span data-i18n="h398964fb">the pool, right now</span></label>
+            <label><input type="radio" name="or-mode" value="twap"> <span data-i18n="hc41696ac">a 30-minute average</span></label>
+          </fieldset>
+          <p>
+            <label for="or-loan"><span data-i18n="h70938403">Flash loan:</span> <output id="or-loan-out" for="or-loan"></output></label>
+            <input type="range" id="or-loan" min="10000" max="600000" step="10000" value="300000">
+          </p>
+          <div class="stat-grid">
+            <p><span class="stat-label" data-i18n="h294718a5">ETH bought</span><span id="or-eth">–</span></p>
+            <p><span class="stat-label" data-i18n="h4b7e3aae">Pool price after</span><span id="or-price">–</span></p>
+            <p><span class="stat-label" data-i18n="h36810a5a">Borrowed from the lender</span><span id="or-borrowed">–</span></p>
+            <p><span class="stat-label" data-i18n="h45e1bf54">Attacker’s result</span><span id="or-profit">–</span></p>
+          </div>
+          <p class="verdict" id="or-verdict" role="status"></p>
+          <div class="chart" id="or-chart"></div>
+          <p class="demo-note" data-i18n="hacf63088">
+            A flash loan lasts one transaction, so it can’t shift an average taken over 30 minutes. Averages have their own
+            weakness: they lag behind real crashes, and an attacker with real capital can hold a thin market for several
+            blocks. Serious protocols combine several independent feeds, limits on how much can be borrowed, and a pause when
+            sources disagree. (Fees on the flash loan are ignored, and the lender holds $1M.)
+          </p>
+        </div>
+
+        <h2 data-i18n="h0263e616">Design your own custody</h2>
+        <p data-i18n="h1bd53dd2">
+          Keeping keys safe means balancing two opposite disasters: <strong>losing</strong> them and having them
+          <strong>stolen</strong>. A backup copy makes loss less likely and theft more likely. Requiring two keys does the
+          reverse. A <var>k</var>-of-<var>n</var> multisig can improve both at once.
+        </p>
+
+        <div class="demo-card">
+          <h2 data-i18n="ha8eeb078">Try it: balance loss against theft</h2>
+          <div class="duo">
+            <p>
+              <label for="cu-n"><span data-i18n="h9afe48ef">Keys in total (n):</span> <output id="cu-n-out" for="cu-n"></output></label>
+              <input type="range" id="cu-n" min="1" max="7" value="3">
+            </p>
+            <p>
+              <label for="cu-k"><span data-i18n="h274f0257">Signatures needed (k):</span> <output id="cu-k-out" for="cu-k"></output></label>
+              <input type="range" id="cu-k" min="1" max="7" value="2">
+            </p>
+            <p>
+              <label for="cu-loss"><span data-i18n="hc5f8e8ca">Chance of losing any one key:</span> <output id="cu-loss-out" for="cu-loss"></output></label>
+              <input type="range" id="cu-loss" min="1" max="30" value="5">
+            </p>
+            <p>
+              <label for="cu-theft"><span data-i18n="h42f9246f">Chance of any one key being stolen:</span> <output id="cu-theft-out" for="cu-theft"></output></label>
+              <input type="range" id="cu-theft" min="1" max="30" value="3">
+            </p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col" data-i18n="hcdd7bb28">Setup</th><th scope="col" data-i18n="ha9f274c9">Coins lost forever</th><th scope="col" data-i18n="h4414a9a8">Coins stolen</th><th scope="col" data-i18n="h4bc179f5">Either disaster (at most)</th></tr></thead>
+              <tbody id="cu-rows"></tbody>
+            </table>
+          </div>
+          <p class="verdict" id="cu-verdict" role="status"></p>
+          <p class="demo-note" data-i18n="h449bd064">
+            The maths assumes that keys fail <em>independently</em>. Three keys in one drawer, or on three devices from one
+            maker, or explained to one gullible person, are really one key. Independence — different places, devices and
+            people — is worth more than a bigger <var>n</var>. And write down how to recover: heirs can’t use a scheme they
+            don’t know about.
+          </p>
+        </div>
+
+        <aside class="takeaways" aria-labelledby="security-takeaways">
+          <h2 id="security-takeaways" data-i18n="hefa0357b">Key takeaways</h2>
+          <ul>
+            <li data-i18n="he0944f80">Before signing, ask where it came from, what it permits, and whether you can <strong>read it on a trusted screen</strong>.</li>
+            <li data-i18n="hf4a02f7a">Audit <strong>assumptions</strong>, not syntax: who can call this, in what order, with what values, and how often.</li>
+            <li data-i18n="hf7d4c536">Any price that can be moved within one transaction <strong>will be</strong>, with someone else’s money.</li>
+            <li data-i18n="h9c31c07b">Good custody lowers both loss and theft, but only if keys fail <strong>independently</strong>.</li>
+          </ul>
+        </aside>
+
+        <h2 data-i18n="heb4d3e97">Go deeper</h2>
+        <details class="deep-dive">
+          <summary data-i18n="h42bd165c">Bybit, February 2025: a perfect multisig, fooled</summary>
+          <p data-i18n="h1cadfc0a">
+            About $1.5 billion in ETH left the exchange Bybit in one transaction — the largest crypto theft on record, which the
+            FBI attributed to North Korea. The coins sat in a multisig cold wallet, and the required signers all approved. But
+            attackers had compromised a developer’s machine at the wallet software provider and altered the web page the
+            signers used. The page showed a routine transfer; what they signed handed over control of the wallet contract.
+          </p>
+          <p data-i18n="h9680047a">
+            Several keys, but one shared screen: the signers weren’t independent after all. The lesson for everyone is to
+            compare what the <em>hardware device</em> shows with what you intended, using a second, separate tool to decode it,
+            and to stop when they differ or when the device can show only a hash.
+          </p>
+        </details>
+        <details class="deep-dive">
+          <summary data-i18n="h5c312da5">The auditor’s toolbox</summary>
+          <ul>
+            <li data-i18n="hffa07086"><strong>Static analysis</strong> — scans the source for known bad patterns in seconds; noisy, but a cheap first pass.</li>
+            <li data-i18n="h735d1be1"><strong>Fuzzing and invariants</strong> — state what must always hold (“the vault’s balance covers all deposits”) and let a machine try millions of random call sequences to break it.</li>
+            <li data-i18n="h8fba1205"><strong>Formal verification</strong> — prove mathematically that a property holds for every input. Powerful, and only as good as the property you wrote down.</li>
+            <li data-i18n="hba1d8bf5"><strong>Defense in depth</strong> — bug bounties, time delays on upgrades, withdrawal limits and a tested pause button assume that something will slip through.</li>
+          </ul>
+        </details>
+        <details class="deep-dive">
+          <summary data-i18n="h8e212b1e">When your wallet can run code: EIP-7702</summary>
+          <p data-i18n="ha06c255e">
+            Module 7 divided accounts into two kinds, keys and contracts. Since the Pectra upgrade of May 2025 the line is
+            blurred: an ordinary account can sign an <strong>authorization</strong> that points it at contract code. That
+            enables batched actions, sponsored gas and spending limits without moving to a new address. It also gives
+            phishers a new prize: one signed delegation to a malicious contract can hand over the whole account, not just one
+            token. Treat a delegation request as you would a request for your seed phrase.
+          </p>
+        </details>
+
+        <h2 data-i18n="h6ad7bd48">Practice: work it out yourself</h2>
+        <p data-i18n="h056380d8">Fresh numbers every time. Try each problem on paper first; the hint and the worked solution are there when you need them.</p>
+        <div class="practice" data-practice="security"></div>
+
+        <h2 data-i18n="h7a155e4d">Check your understanding</h2>
+        <form class="quiz" data-quiz="security"></form>
+      </section>
+
+      <!-- ============================== FINAL EXAM ============================== -->
+      <section id="exam" class="view" hidden>
+        <p class="kicker" data-i18n="hef136f10">Assessment</p>
+        <h1 data-i18n="h3d5c3910">Final exam</h1>
+        <p class="lede" data-i18n="h53bd183e">
+          Twenty questions drawn at random from every module, with the answers in a new order each time. Score 80% to pass. You will see
+          which modules to revisit, and you can retake it as often as you like.
+        </p>
+        <p class="stat" id="exam-best"></p>
+        <p class="demo-actions"><button type="button" class="btn primary" id="exam-start" data-i18n="h0412c7a9">Start a new exam</button></p>
+        <div id="exam-result" tabindex="-1" hidden></div>
+        <form class="quiz" id="exam-form"></form>
       </section>
 
       <!-- ============================== GLOSSARY ============================== -->
@@ -2675,7 +3365,7 @@
           <details name="glossary"><summary data-i18n="h6d34f233">DeFi &amp; NFT</summary><p data-i18n="hf60adb78">Decentralized finance: lending, trading and earning interest via smart contracts. NFTs: unique on-chain tokens representing ownership of a specific item.</p></details>
           <details name="glossary"><summary data-i18n="h85c42590">Difficulty adjustment</summary><p data-i18n="ha156e792">The automatic re-tuning of the proof-of-work target (every 2,016 blocks on Bitcoin) so blocks keep arriving roughly every 10 minutes no matter how much hashpower joins or leaves.</p></details>
           <details name="glossary"><summary data-i18n="h3af4775b">Digital signature</summary><p data-i18n="h6066def0">Proof, verifiable by anyone, that the holder of a private key approved one exact message. The basis of transaction authorization.</p></details>
-          <details name="glossary"><summary data-i18n="h84ee48dc">Discrete logarithm problem</summary><p data-i18n="h03053675">Recovering <var>k</var> from <var>k</var> × G. Computing forward takes a few hundred steps; no known method reverses it faster than brute force, which is what makes elliptic-curve keys safe.</p></details>
+          <details name="glossary"><summary data-i18n="h84ee48dc">Discrete logarithm problem</summary><p data-i18n="h1fd83d95">Recovering <var>k</var> from <var>k</var> × G. Computing forward takes a few hundred steps; the best known methods in reverse need about the square root of the number of keys — roughly 2¹²⁸ steps for secp256k1 — which is what makes elliptic-curve keys safe.</p></details>
           <details name="glossary"><summary data-i18n="hf034fd9f">Double-spend</summary><p data-i18n="ha63f2072">Trying to spend the same coin twice. Consensus guarantees at most one of the conflicting transactions is ever confirmed.</p></details>
           <details name="glossary"><summary data-i18n="h30db758d">Elliptic curve / secp256k1</summary><p data-i18n="h7f64bbf6">The curve <code>y² = x³ + 7</code> over a 256-bit prime field, used by Bitcoin and Ethereum. A public key is the private key times a fixed point G.</p></details>
           <details name="glossary"><summary data-i18n="h2cf4b8a4">ERC-20 / ERC-721 / ERC-1155</summary><p data-i18n="hb2c1e4b0">Standard “shapes” for Ethereum token contracts: ERC-20 for fungible currencies, ERC-721 for one-of-a-kind NFTs, and ERC-1155 for a mix of fungible and non-fungible tokens in a single contract.</p></details>
@@ -2726,6 +3416,18 @@
           <details name="glossary"><summary data-i18n="he6b2496e">Token vs. coin</summary><p data-i18n="h70ad4106">A <em>coin</em> is a blockchain’s native currency (BTC, ETH). A <em>token</em> is an asset created by a smart contract on top of an existing chain.</p></details>
           <details name="glossary"><summary data-i18n="ha89e3a95">UTXO</summary><p data-i18n="h2a366506">Unspent transaction output — Bitcoin’s version of a coin, behaving like a bill: transactions consume whole UTXOs and create new ones, including “change” back to the sender. Ethereum uses account balances instead.</p></details>
           <details name="glossary"><summary data-i18n="hb60862f4">Wallet</summary><p data-i18n="hc0433b8e">Software or hardware that stores keys and signs transactions. It holds no coins — coins exist only as ledger entries.</p></details>
+          <details name="glossary"><summary data-i18n="h5e7ff747">Bitcoin Script</summary><p data-i18n="h44d7ba2d">Bitcoin’s small stack language. Each output carries a locking script, and spending it means supplying data that makes the script finish with true. It has no loops and stores nothing between runs.</p></details>
+          <details name="glossary"><summary data-i18n="hc24315eb">Blob</summary><p data-i18n="h4a8cd445">Cheap, temporary data space on Ethereum (EIP-4844) used by rollups. Blobs have their own fee market and are deleted by nodes after about 18 days.</p></details>
+          <details name="glossary"><summary data-i18n="h34214aaa">Bridge</summary><p data-i18n="hf38bfe5d">A system that locks assets on one chain and issues claims to them on another. It is only as safe as whoever, or whatever, confirms the messages between the two.</p></details>
+          <details name="glossary"><summary data-i18n="h2e95e862">Data availability</summary><p data-i18n="h9af698b3">The guarantee that the data behind a block was really published, so that anyone can check it or rebuild the state. Sampling lets small nodes verify it without downloading everything.</p></details>
+          <details name="glossary"><summary data-i18n="hcc87fbe9">Erasure coding</summary><p data-i18n="h85183b1b">Extending data with redundant pieces so that any large enough subset — for example, any half — rebuilds the whole. Hiding a little then requires hiding a lot.</p></details>
+          <details name="glossary"><summary data-i18n="h75708445">Fraud proof</summary><p data-i18n="h77023ed5">Evidence, checked on Ethereum, that a rollup claimed a wrong result. Interactive versions use bisection to narrow the dispute to a single step.</p></details>
+          <details name="glossary"><summary data-i18n="h7e54fea7">HTLC</summary><p data-i18n="h801562bc">Hash time-locked contract: a payment that can be claimed with the secret behind a given hash before a deadline, and is refunded otherwise. The building block of multi-hop Lightning payments.</p></details>
+          <details name="glossary"><summary data-i18n="hf530efcb">Lightning Network</summary><p data-i18n="hf0c2e1e1">A network of two-party payment channels on Bitcoin. Payments update signed balances off-chain, and only opening and closing a channel touch the blockchain.</p></details>
+          <details name="glossary"><summary data-i18n="he040ecd8">Multisig</summary><p data-i18n="h5c70f2ce">A wallet that needs k signatures out of n keys, so that neither one lost key nor one stolen key is fatal.</p></details>
+          <details name="glossary"><summary data-i18n="h04ae078c">Reorganization (reorg)</summary><p data-i18n="hafd44d1b">A node switching to a branch with more accumulated work. Blocks on the abandoned branch become stale, and their transactions return to the mempool.</p></details>
+          <details name="glossary"><summary data-i18n="h77193f3f">Sequencer</summary><p data-i18n="he1a19624">The operator that orders transactions on a rollup. It can delay or reorder them but can’t forge signatures.</p></details>
+          <details name="glossary"><summary data-i18n="h492b8324">TWAP</summary><p data-i18n="h3c183c39">Time-weighted average price. Averaging over many blocks makes a price feed much harder to manipulate than reading the current price.</p></details>
           <details name="glossary"><summary data-i18n="h651b2e93">Zero-knowledge proof</summary><p data-i18n="h9126e69a">A proof that a statement is true which reveals nothing else. It must be complete (truths convince), sound (falsehoods get caught) and zero-knowledge.</p></details>
           <details name="glossary"><summary data-i18n="h9fa5db03">zk-SNARK / zk-STARK</summary><p data-i18n="h7ae5bda6">Compact, non-interactive zero-knowledge proofs. SNARKs are tiny and fast to check but usually need a trusted setup; STARKs need none and rely only on hash functions.</p></details>
         </div>

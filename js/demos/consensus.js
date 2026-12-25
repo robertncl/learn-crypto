@@ -3,6 +3,7 @@ import { t as tr } from '../core/i18n.js';
 import { createChart } from '../core/chart.js';
 import { bytesToHex } from '../lib/bytes.js';
 import { exactAttackProbability, satoshiAttackProbability, simulateAttack } from '../lib/chain-math.js';
+import { finality } from '../lib/scaling.js';
 
 /* ============================== Module 6: proof-of-stake picker ============================== */
 
@@ -581,4 +582,30 @@ export function initRaceDemo() {
 
   [qInput, zInput].forEach((i) => i.addEventListener('input', update));
   update();
+}
+
+/* ============================== Module 6: finality ============================== */
+
+export function initFinalityDemo() {
+  const [off, byz, split] = ['#fin-off', '#fin-byz', '#fin-split'].map((s) => $(s));
+  const verdict = $('#fin-verdict');
+  const pct = (v) => `${fmt(v * 100, 1)}%`;
+
+  function render(changed) {
+    // Offline and double-voting stake are parts of one whole: the other slider gives way.
+    if (Number(off.value) + Number(byz.value) > 100) (changed === off ? byz : off).value = String(100 - Number(changed.value));
+    const r = finality({ offline: off.value / 100, byzantine: byz.value / 100, split: split.value / 100 });
+    for (const input of [off, byz, split]) $(`#${input.id}-out`).textContent = `${input.value}%`;
+    const bar = (name, share, final) => el('div', { className: 'fin-row' },
+      el('span', { textContent: tr('fin.side', { name }) }),
+      el('span', { className: 'fin-track' },
+        el('span', { className: `fin-fill${final ? ' is-final' : ''}`, style: `inline-size:${share * 100}%` })),
+      el('span', { textContent: `${pct(share)} · ${tr(final ? 'fin.final' : 'fin.notFinal')}` }));
+    $('#fin-bars').replaceChildren(bar('A', r.a, r.finalA), bar('B', r.b, r.finalB), el('p', { className: 'field-hint', textContent: tr('fin.mark') }));
+    const key = r.conflict ? 'conflict' : r.finalA || r.finalB ? 'ok' : 'stalled';
+    verdict.className = `verdict ${{ conflict: 'bad', ok: 'ok', stalled: 'warn' }[key]}`;
+    verdict.textContent = tr(`fin.v.${key}`, { slash: pct(r.slashable), best: pct(Math.max(r.a, r.b)) });
+  }
+  [off, byz, split].forEach((input) => input.addEventListener('input', () => render(input)));
+  render(off);
 }

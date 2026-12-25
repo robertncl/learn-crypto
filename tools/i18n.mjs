@@ -28,7 +28,7 @@ const decode = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/
 
 /* ---- index.html ---- */
 
-const SEGMENT = /<(\w+)\b((?:[^>"']|"[^"]*"|'[^']*')*?)\sdata-i18n="([^"]*)"((?:[^>"']|"[^"]*"|'[^']*')*)>([\s\S]*?)<\/\1>/g;
+const SEGMENT = /<(\w+)\b((?:[^>"']|"[^"]*"|'[^']*')*?)\sdata-i18n(?:="([^"]*)")?(?=[\s>])((?:[^>"']|"[^"]*"|'[^']*')*)>([\s\S]*?)<\/\1>/g;
 const ATTR_LIST = /\sdata-i18n-attr="([^"]*)"/g;
 
 /* Rewrites index.html with fresh keys. Returns { html, strings } where strings is key → English. */
