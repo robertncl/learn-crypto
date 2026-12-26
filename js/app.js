@@ -23,6 +23,7 @@ import { initCaveDemo, initColoringDemo } from './demos/zk.js';
 import { initScriptDemo, initChannelDemo, initRouteDemo } from './demos/script.js';
 import { initRollupDemo, initFraudDemo, initSamplingDemo } from './demos/scaling.js';
 import { initSigningDemo, initBugDemo, initOracleDemo, initCustodyDemo } from './demos/security.js';
+import { initTriageDemo, initTraceDemo, initTaintDemo, initClusterDemo } from './demos/forensics.js';
 
 /* ============================== Boot ============================== */
 
@@ -97,6 +98,11 @@ initSigningDemo();
 initBugDemo();
 initOracleDemo();
 initCustodyDemo();
+// 14 · Chain analysis
+initTriageDemo();
+initTraceDemo();
+initTaintDemo();
+initClusterDemo();
 
 // …while these use the browser's Web Crypto API, which needs a secure context (https or localhost).
 if (SUBTLE_OK) {

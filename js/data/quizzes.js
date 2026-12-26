@@ -879,4 +879,66 @@ export const QUIZZES = {
       why: 'An invariant is a property that must hold after any sequence of calls. A fuzzer can then try millions of sequences to break it.',
     },
   ],
+  forensics: [
+    {
+      q: 'A victim’s USDC was moved by a transaction that the victim didn’t sign. Other tokens are untouched. The likeliest cause is…',
+      options: [
+        'a leaked seed phrase, so every address in the wallet must be replaced',
+        'a token approval that the victim gave earlier',
+        'a 51% attack on the network',
+      ],
+      answer: 1,
+      why: 'Someone with the key could take everything and would sign as the victim. An approval lets a spender move just that one token.',
+    },
+    {
+      q: 'Stolen coins reach an exchange’s hot wallet. What should you do?',
+      options: [
+        'Keep tracing the wallet’s outgoing payments to find where the thief went next',
+        'Wait until the thief has withdrawn the money, then trace the withdrawal',
+        'Contact the exchange right away with the transaction details',
+      ],
+      answer: 2,
+      why: 'The hot wallet pools everyone’s deposits, so its later payments belong to other customers. The exchange can see whose deposit it was.',
+    },
+    {
+      q: 'Two analysts report 100% and 30% taint for the same payment. How can that be?',
+      options: [
+        'They used different accounting rules',
+        'One of them must have read the wrong transaction on the block explorer',
+        'The ledger differs from node to node',
+      ],
+      answer: 0,
+      why: 'Poison, haircut and FIFO answer different questions about mixed money. A taint figure means little without its method.',
+    },
+    {
+      q: 'What breaks the rule that addresses spent together share an owner?',
+      options: [
+        'A transaction that pays a very high fee',
+        'A CoinJoin',
+        'A payment that returns change to a new address belonging to the same wallet',
+      ],
+      answer: 1,
+      why: 'In a CoinJoin, strangers each sign their own inputs of one joint transaction. Several equal outputs give it away.',
+    },
+    {
+      q: 'Which statement is “confirmed” rather than inferred?',
+      options: [
+        'The owner of address X is the thief, because X received stolen funds',
+        'The withdrawal from the mixer belongs to our deposit, since it came six minutes later',
+        'Address X received 50 ETH in block 19,000,000',
+      ],
+      answer: 2,
+      why: 'Anyone can check a transfer on the chain. Who controls an address, or which mixer withdrawal matches, is an inference.',
+    },
+    {
+      q: 'Someone offers to recover your stolen coins if you pay a fee first. This is…',
+      options: [
+        'almost certainly a second scam',
+        'normal, because miners charge for reversing transactions',
+        'safe as long as they only ask for your seed phrase and not for your password',
+      ],
+      answer: 0,
+      why: 'Nobody can reverse confirmed transactions, and tracing never requires your seed phrase.',
+    },
+  ],
 };
