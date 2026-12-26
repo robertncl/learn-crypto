@@ -37,7 +37,7 @@
     <a class="brand" href="#/home" data-i18n="h02df4a8a"><strong>ChainLab</strong></a>
     <div class="header-tools">
       <p class="progress-wrap">
-        <span id="progress-label" data-i18n="h2313bb78">0 / 13 modules</span>
+        <span id="progress-label" data-i18n="h29f1d47e">0 / 14 modules</span>
         <progress id="course-progress" max="13" value="0" aria-labelledby="progress-label"></progress>
       </p>
       <label class="visually-hidden" for="lang-select" data-i18n="h89b86ab0">Language</label>
@@ -72,6 +72,7 @@
           <li><a href="#/script" data-route="script"><span class="num">11</span> <span data-i18n="h896d316d">Bitcoin Script &amp; Lightning</span> <span class="done-mark" hidden></span></a></li>
           <li><a href="#/scaling" data-route="scaling"><span class="num">12</span> <span data-i18n="h80909639">Scaling &amp; rollups</span> <span class="done-mark" hidden></span></a></li>
           <li><a href="#/security" data-route="security"><span class="num">13</span> <span data-i18n="h42311009">Security lab</span> <span class="done-mark" hidden></span></a></li>
+          <li><a href="#/forensics" data-route="forensics"><span class="num">14</span> <span data-i18n="h8e3faa89">Chain analysis &amp; incidents</span> <span class="done-mark" hidden></span></a></li>
           <li><a href="#/exam" data-route="exam" data-i18n="h3d5c3910">Final exam</a></li>
           <li><a href="#/glossary" data-route="glossary" data-i18n="h7427cf69">Glossary</a></li>
         </ul>
@@ -90,7 +91,7 @@
       <section id="home" class="view">
         <div class="hero">
           <h1 data-i18n="h1a6a8069">Learn blockchain by <em>playing with one</em></h1>
-          <p class="lede" data-i18n="hf302d319">Thirteen modules take you from “what even is a blockchain?” to mining real Bitcoin headers, deriving wallet addresses, stepping through the EVM, winning a fraud proof and auditing contracts — with about fifty live demos running right in your browser. No wallets, no real coins, nothing to install.</p>
+          <p class="lede" data-i18n="ha69758a7">Fourteen modules take you from “what even is a blockchain?” to mining real Bitcoin headers, deriving wallet addresses, stepping through the EVM, winning a fraud proof, auditing contracts and tracing stolen coins — with about fifty live demos running right in your browser. No wallets, no real coins, nothing to install.</p>
           <p><a class="btn primary big" href="#/basics" data-i18n="h95d27bd4">Start learning →</a></p>
         </div>
 
@@ -159,6 +160,11 @@
           <article class="module-card" data-module="security">
             <h3 data-i18n="h3c1559f1"><a href="#/security">13 · Security lab</a></h3>
             <p data-i18n="ha2e82b53">Triage wallet requests, audit buggy contracts, rob a lender through its oracle and design your own custody.</p>
+            <p class="card-status" hidden data-i18n="h1798b3ba">Completed</p>
+          </article>
+          <article class="module-card" data-module="forensics">
+            <h3 data-i18n="hbe77ce11"><a href="#/forensics">14 · Chain analysis &amp; incidents</a></h3>
+            <p data-i18n="hdd207384">Diagnose a theft from its evidence, trace stolen ETH to an exchange, measure taint and group a suspect’s addresses.</p>
             <p class="card-status" hidden data-i18n="h1798b3ba">Completed</p>
           </article>
         </div>
@@ -3318,6 +3324,238 @@
         <form class="quiz" data-quiz="security"></form>
       </section>
 
+      <!-- ============================== 14 · CHAIN ANALYSIS ============================== -->
+      <section id="forensics" class="view" hidden>
+        <p class="kicker" data-i18n="hc50b26d1">Module 14</p>
+        <h1 data-i18n="hc7eaf5ec">Chain analysis for security incidents</h1>
+        <p class="lede" data-i18n="he25296b6">
+          Money has just left a wallet or a protocol, and it shouldn’t have. The thief’s every move is on a public ledger.
+          Learn to read what happened, follow the funds, judge how sure you can be, and reach the people who can still stop them.
+        </p>
+
+        <h2 data-i18n="h8aa42228">The first hour</h2>
+        <p data-i18n="h1ae3ab0d">
+          Stolen coins often move within minutes, so tracing runs alongside the response, not after it. A workable order:
+        </p>
+        <ol>
+          <li data-i18n="h128fffda"><strong>Contain.</strong> Pause the contract, revoke the approval or move what is left to fresh keys. Which one depends on the cause, so a quick diagnosis comes first.</li>
+          <li data-i18n="h78e89c5d"><strong>Pin down the facts.</strong> Record the chain, transaction hashes, block numbers, UTC times, addresses, tokens and amounts. Copy full addresses; shortened ones can be imitated.</li>
+          <li data-i18n="h19285ede"><strong>Preserve what isn’t on-chain.</strong> Save logs, devices, chat messages and the phishing page before anyone cleans up. The ledger will still be there tomorrow; these may not.</li>
+          <li data-i18n="hf6fe82e2"><strong>Trace and alert in parallel.</strong> As soon as funds reach a service that can freeze them, tell it. Don’t wait for a finished report.</li>
+        </ol>
+
+        <h2 data-i18n="h41dd6ca8">What kind of incident is it?</h2>
+        <p data-i18n="h6bc53d61">
+          Two questions settle most cases. <strong>Who signed</strong> the transaction that moved the money: the victim, an
+          administrator or a stranger? And <strong>what gave them the right</strong>: a key, an earlier approval or a gap in
+          the code? The transaction’s sender, its call and its event logs answer both.
+        </p>
+
+        <div class="demo-card">
+          <h2 data-i18n="h9f4e85b3">Try it: diagnose four thefts</h2>
+          <p data-i18n="h71fcb4ca">The cases are invented, but the patterns are real. Read the evidence and name the cause.</p>
+          <p class="stat-line" id="in-count"></p>
+          <div class="sign-card" id="in-card"></div>
+          <div class="demo-actions" id="in-causes" role="group" aria-label="Cause of the incident" data-i18n-attr="aria-label:a8e347151"></div>
+          <p class="verdict" id="in-verdict" role="status"></p>
+          <p class="demo-actions">
+            <button type="button" class="btn primary" id="in-next" hidden data-i18n="h20db0500">Next case</button>
+            <button type="button" class="btn ghost" id="in-reset" data-i18n="h51dd91dc">Start over</button>
+          </p>
+        </div>
+
+        <h2 data-i18n="h4170100d">Follow the money</h2>
+        <p data-i18n="h1915d7ad">
+          Tracing means asking the same question at each address: where did the money go next? The skill lies in knowing when
+          to stop. An exchange’s wallet pools the deposits of all its customers, so its outgoing payments say nothing about
+          your thief. Follow them and you will accuse strangers.
+        </p>
+        <p data-i18n="hd6e43d87">
+          Watch for the <strong>peel chain</strong>: a large balance hops from one new address to the next, and a small slice
+          is “peeled off” to be cashed out at each hop.
+        </p>
+
+        <div class="demo-card">
+          <h2 data-i18n="h78fd7aaa">Try it: trace 1,000 stolen ETH</h2>
+          <p data-i18n="hea88b151">For each address, read what a block explorer shows and choose the next step.</p>
+          <div class="sign-card" id="tr-card"></div>
+          <div class="demo-actions" id="tr-actions" role="group" aria-label="Next step for this address" data-i18n-attr="aria-label:acf4707e6"></div>
+          <p class="verdict" id="tr-verdict" role="status"></p>
+          <div class="stat-grid">
+            <p><span class="stat-label" data-i18n="hd0baa68b">At exchanges</span><span id="tr-freeze">–</span></p>
+            <p><span class="stat-label" data-i18n="h05b6daf7">Sitting still</span><span id="tr-watch">–</span></p>
+            <p><span class="stat-label" data-i18n="hb43112d6">Bridged away</span><span id="tr-cross">–</span></p>
+            <p><span class="stat-label" data-i18n="h36fcf9eb">In a mixer</span><span id="tr-mixer">–</span></p>
+          </div>
+          <div class="table-wrap" role="region" tabindex="0" aria-label="Addresses found so far" data-i18n-attr="aria-label:a50e31507">
+            <table>
+              <thead><tr><th scope="col" data-i18n="hd70f93df">Address</th><th scope="col" data-i18n="h70c115d7">Paid by</th><th scope="col" data-i18n="h43dc8532">Amount</th><th scope="col" data-i18n="hbae7d5be">Status</th></tr></thead>
+              <tbody id="tr-rows"></tbody>
+            </table>
+          </div>
+          <p class="demo-actions"><button type="button" class="btn ghost" id="tr-reset" data-i18n="h51dd91dc">Start over</button></p>
+          <p class="demo-note" data-i18n="ha576613f">
+            Real trails have hundreds of branches, swaps between tokens and fees at every step. Check at each level that the
+            amounts still add up to what was stolen; a gap means that you missed a branch.
+          </p>
+        </div>
+
+        <h2 data-i18n="h11d0989e">When stolen and clean money mix</h2>
+        <p data-i18n="h6555bb41">
+          Ethereum keeps one balance per address. Once stolen ETH joins honest ETH, no coin is “the stolen one”, and the share
+          of a later payment that counts as stolen — its <strong>taint</strong> — depends on an accounting rule that people
+          chose. Always say which rule you used.
+        </p>
+
+        <div class="demo-card">
+          <h2 id="ta-title" data-i18n="h272b6374">Try it: how tainted is this payment?</h2>
+          <p data-i18n="h62f63381">A wallet receives clean ETH, then stolen ETH, then more clean ETH. Then it makes one payment.</p>
+          <div class="duo">
+            <p>
+              <label for="ta-before"><span data-i18n="h3fb18f30">Clean, received first:</span> <output id="ta-before-out" for="ta-before"></output></label>
+              <input type="range" id="ta-before" min="0" max="100" value="40">
+            </p>
+            <p>
+              <label for="ta-stolen"><span data-i18n="h8902dd25">Stolen, received second:</span> <output id="ta-stolen-out" for="ta-stolen"></output></label>
+              <input type="range" id="ta-stolen" min="0" max="100" value="60">
+            </p>
+            <p>
+              <label for="ta-after"><span data-i18n="hc7d5a1ec">Clean, received last:</span> <output id="ta-after-out" for="ta-after"></output></label>
+              <input type="range" id="ta-after" min="0" max="100" value="100">
+            </p>
+            <p>
+              <label for="ta-paid"><span data-i18n="h43bfad9c">Paid out:</span> <output id="ta-paid-out" for="ta-paid"></output></label>
+              <input type="range" id="ta-paid" min="1" max="200" value="50">
+            </p>
+          </div>
+          <div class="table-wrap" role="region" tabindex="0" aria-labelledby="ta-title">
+            <table>
+              <thead><tr><th scope="col" data-i18n="h88306943">Method</th><th scope="col" data-i18n="h78e1790e">Rule</th><th scope="col" data-i18n="h79f4c718">Stolen part</th><th scope="col" data-i18n="h5eaafc1e">Share of the payment</th></tr></thead>
+              <tbody id="ta-rows"></tbody>
+            </table>
+          </div>
+          <p class="verdict" id="ta-verdict" role="status"></p>
+        </div>
+
+        <h2 data-i18n="h09647fe2">One owner, many addresses</h2>
+        <p data-i18n="ha4cbe53f">
+          Bitcoin wallets use a new address for almost every payment, so analysts group addresses that probably share an
+          owner. Two clues do most of the work. Addresses <strong>spent together</strong> in one transaction usually belong to
+          one wallet, because each input needs its own signature. And an odd leftover amount is usually the
+          <strong>change</strong> returning to the payer. Both are rules of thumb, and a <strong>CoinJoin</strong>, in which
+          strangers build one transaction together, is designed to break the first.
+        </p>
+
+        <div class="demo-card">
+          <h2 data-i18n="h3c6cd92a">Try it: group the suspect’s addresses</h2>
+          <p data-i18n="h1fe29f30">You know that A belongs to the thief. In truth, so do B, C, D and E, while P and Q belong to strangers. Amounts are in BTC.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col" data-i18n="h1a7b7c1b">Transaction</th><th scope="col" data-i18n="hbbcf64a3">Inputs</th><th scope="col" data-i18n="h7835db44">Outputs</th></tr></thead>
+              <tbody id="cl-txs"></tbody>
+            </table>
+          </div>
+          <p data-i18n="h44e7a5dd">Inputs spent together are always linked. Add to that rule:</p>
+          <p><label><input type="checkbox" id="cl-change"> <span data-i18n="h82e30131">Link the change output to its inputs</span></label></p>
+          <p><label><input type="checkbox" id="cl-skip"> <span data-i18n="h13eb71cb">Ignore transactions that look like a CoinJoin (several equal outputs)</span></label></p>
+          <ul id="cl-groups"></ul>
+          <p class="verdict" id="cl-verdict" role="status"></p>
+        </div>
+
+        <h2 data-i18n="h8a26136d">Turn the trail into action</h2>
+        <p data-i18n="h7c1bd437">
+          The chain gives you addresses, not names. A name comes from somewhere else: usually an exchange that has checked its
+          customer’s identity and will disclose it to the authorities. Your report exists to make that step easy.
+        </p>
+        <ul>
+          <li data-i18n="h5fd1bd8e"><strong>Exchanges and custodians</strong> can hold a deposit if you reach them in time. Send transaction hashes, full addresses, amounts and a police reference if you have one.</li>
+          <li data-i18n="h4c9a5ee0"><strong>Stablecoin issuers</strong> such as Circle and Tether can freeze their tokens at an address, usually when the authorities ask. Nobody can freeze ETH or BTC, which is why thieves swap quickly.</li>
+          <li data-i18n="h6727cee7"><strong>Police</strong> can compel disclosure and seize funds; you can’t. Report early, even when recovery looks unlikely.</li>
+          <li data-i18n="h6bcd8802"><strong>Your users</strong> need to know what happened, what is safe and what to do now, such as revoking an approval.</li>
+        </ul>
+        <p data-i18n="h13a25d7b">
+          Grade every statement. <strong>Confirmed</strong>: anyone can check it on the chain. <strong>Probable</strong>: a rule
+          of thumb backed by a second, independent clue. <strong>Possible</strong>: one clue only. “Address X received 50 ETH”
+          is confirmed. “X belongs to the thief” rarely is.
+        </p>
+
+        <aside class="takeaways" aria-labelledby="forensics-takeaways">
+          <h2 id="forensics-takeaways" data-i18n="hefa0357b">Key takeaways</h2>
+          <ul>
+            <li data-i18n="h1715911c">Diagnose first: <strong>who signed, and what gave them the right</strong>? The cause decides how you contain the damage.</li>
+            <li data-i18n="h7a74713a">Follow the money until it reaches a service that <strong>pools many people’s funds</strong>, then stop and contact the service.</li>
+            <li data-i18n="h5c7eeabf">Taint and clustering are <strong>conventions and rules of thumb</strong>. Name the method and give your confidence.</li>
+            <li data-i18n="h96910cf3">An address is not a person. <strong>Separate what the chain proves from what you infer.</strong></li>
+          </ul>
+        </aside>
+
+        <h2 data-i18n="heb4d3e97">Go deeper</h2>
+        <details class="deep-dive">
+          <summary data-i18n="h5576076b">Crossing bridges and swaps</summary>
+          <p data-i18n="h33a80186">
+            A bridge ends the trail on one chain and starts another elsewhere. Many bridges publish a message or transfer number
+            in the logs on both sides, which gives an exact match. Without one, look on the destination chain for the same
+            value, less the fee, shortly after the deposit. The rarer the amount and the shorter the gap, the stronger the match.
+          </p>
+          <p data-i18n="hdffdfae6">
+            A swap in a liquidity pool is easier: the token that goes in and the token that comes out are in the same
+            transaction. Follow the new token to its recipient, not the old one into the pool.
+          </p>
+        </details>
+        <details class="deep-dive">
+          <summary data-i18n="he5838cb5">What a mixer hides, and what it doesn’t</summary>
+          <p data-i18n="h672d25af">
+            A mixer such as Tornado Cash accepts fixed amounts from many users and lets each withdraw to a new address, with a
+            zero-knowledge proof (Module 10) instead of a link to the deposit. The proof holds; people slip. Withdrawing the same
+            number of units minutes later, reusing an address or paying gas from a known wallet can all reveal the connection.
+            Such matches are probable at best, and many people use mixers for ordinary privacy.
+          </p>
+          <p data-i18n="h3f22f023">
+            The law is unsettled as well. The United States put Tornado Cash on its sanctions list in 2022, an appeals court
+            ruled against that in 2024, and the listing was withdrawn in March 2025. Get legal advice before you interact with
+            such addresses.
+          </p>
+        </details>
+        <details class="deep-dive">
+          <summary data-i18n="h4425de6e">Two cases: Bitfinex and Ronin</summary>
+          <p data-i18n="h5dd711ef">
+            <strong>Bitfinex, 2016.</strong> Thieves took about 120,000 BTC. The coins were watched for years while small parts
+            were laundered. In February 2022 US authorities seized about 94,000 BTC after finding the private keys in a suspect’s
+            cloud storage. The ledger doesn’t forget, and patience can pay.
+          </p>
+          <p data-i18n="h83d9357c">
+            <strong>Ronin, 2022.</strong> An attacker who controlled five of nine validator keys took 173,600 ETH and 25.5
+            million USDC from this bridge. Nobody noticed for six days, until a user couldn’t withdraw. An alert on large
+            outflows would have cost almost nothing.
+          </p>
+        </details>
+        <details class="deep-dive">
+          <summary data-i18n="he8c1010d">The analyst’s toolbox</summary>
+          <ul>
+            <li data-i18n="h0204bec3"><strong>Block explorers</strong> (Etherscan, mempool.space) — the raw facts: transactions, logs, token transfers and approvals. Start here.</li>
+            <li data-i18n="hdef13497"><strong>Transaction tracers</strong> (Tenderly, or a node’s own tracing) — every internal call of one transaction, which shows how an exploit worked.</li>
+            <li data-i18n="h856fa8ac"><strong>Graph and label tools</strong> (Arkham, MetaSleuth; commercially Chainalysis, Elliptic, TRM Labs) — draw flows and name known services. A label is somebody’s claim, so look for a second source.</li>
+            <li data-i18n="h021ca9a3"><strong>Your own monitoring</strong> — alerts on large outflows, administrator calls and new approvals turn days into minutes.</li>
+          </ul>
+        </details>
+        <details class="deep-dive">
+          <summary data-i18n="hc88068b4">If you are the victim: beware of the second scam</summary>
+          <p data-i18n="he91d13d1">
+            People who post about a theft are soon contacted by “recovery experts” who promise to get the coins back for a fee,
+            or ask for the seed phrase to “trace” them. Nobody can reverse a confirmed transaction, and tracing needs only public
+            addresses. Go through the official support channels of your wallet and exchange, and the police. Don’t try to hack the
+            thief back: it is illegal in most places and can ruin the evidence.
+          </p>
+        </details>
+
+        <h2 data-i18n="h6ad7bd48">Practice: work it out yourself</h2>
+        <p data-i18n="h056380d8">Fresh numbers every time. Try each problem on paper first; the hint and the worked solution are there when you need them.</p>
+        <div class="practice" data-practice="forensics"></div>
+
+        <h2 data-i18n="h7a155e4d">Check your understanding</h2>
+        <form class="quiz" data-quiz="forensics"></form>
+      </section>
+
       <!-- ============================== FINAL EXAM ============================== -->
       <section id="exam" class="view" hidden>
         <p class="kicker" data-i18n="hef136f10">Assessment</p>
@@ -3430,6 +3668,12 @@
           <details name="glossary"><summary data-i18n="h492b8324">TWAP</summary><p data-i18n="h3c183c39">Time-weighted average price. Averaging over many blocks makes a price feed much harder to manipulate than reading the current price.</p></details>
           <details name="glossary"><summary data-i18n="h651b2e93">Zero-knowledge proof</summary><p data-i18n="h9126e69a">A proof that a statement is true which reveals nothing else. It must be complete (truths convince), sound (falsehoods get caught) and zero-knowledge.</p></details>
           <details name="glossary"><summary data-i18n="h9fa5db03">zk-SNARK / zk-STARK</summary><p data-i18n="h7ae5bda6">Compact, non-interactive zero-knowledge proofs. SNARKs are tiny and fast to check but usually need a trusted setup; STARKs need none and rely only on hash functions.</p></details>
+          <details name="glossary"><summary data-i18n="h2a039fb7">Address clustering</summary><p data-i18n="ha573f850">Grouping addresses that probably share an owner, for example because they were spent together in one transaction. A rule of thumb, not proof.</p></details>
+          <details name="glossary"><summary data-i18n="h08e80c80">Chain analysis</summary><p data-i18n="h75b55aea">Reading public ledger data to work out what happened, follow funds and link addresses to services or owners.</p></details>
+          <details name="glossary"><summary data-i18n="h49985811">CoinJoin</summary><p data-i18n="h7ab3a57e">A Bitcoin transaction that several people build together with equal outputs, so that observers can’t tell whose coins went where.</p></details>
+          <details name="glossary"><summary data-i18n="h7f45fc57">Mixer</summary><p data-i18n="hfd4204bd">A service or contract that pools many users’ coins and pays them out to new addresses, to break the visible link between deposit and withdrawal.</p></details>
+          <details name="glossary"><summary data-i18n="he42dcf9c">Peel chain</summary><p data-i18n="h65725951">A laundering pattern in which a large balance hops through new addresses while a small part is split off at every hop.</p></details>
+          <details name="glossary"><summary data-i18n="habe3c51e">Taint</summary><p data-i18n="h7c4f75f0">The share of a payment or balance that counts as coming from a theft. The result depends on the method: poison, haircut or first in, first out.</p></details>
         </div>
       </section>
 

@@ -164,6 +164,17 @@ export const PRACTICE = {
       return { vars: { normal, mult, spike: normal * mult, blocks, window, rest: window - blocks }, answer: twap(normal, normal * mult, blocks, window), tol: 0.005 };
     },
   ],
+  forensics: [
+    (r) => {
+      const [clean, stolen] = [r.int(2, 30) * 10, r.int(2, 30) * 10];
+      const [total, paid] = [clean + stolen, r.int(1, 4) * 10];
+      return { vars: { clean, stolen, total, paid }, answer: (paid * stolen) / total, tol: 0.01 };
+    },
+    (r) => {
+      const [eth, price, fee] = [r.int(5, 90), r.int(20, 40) * 100, r.pick([0.1, 0.25, 0.5, 1])];
+      return { vars: { eth, price, fee, gross: eth * price }, answer: eth * price * (1 - fee / 100), tol: 0.0005 };
+    },
+  ],
 };
 
 export const makeRandom = (random = Math.random) => {

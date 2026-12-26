@@ -1,6 +1,6 @@
 # ⛓️ ChainLab — learn blockchain interactively
 
-An interactive, single-page course on blockchain and cryptocurrency. Thirteen
+An interactive, single-page course on blockchain and cryptocurrency. Fourteen
 modules with about fifty live, hands-on demos, calculation practice and a final exam,
 running entirely in your browser — no build step required, no dependencies, no real
 coins.
@@ -79,13 +79,15 @@ language is incomplete.
 | 11 · Bitcoin Script & Lightning | Script stepper (P2PKH, 2-of-3 multisig, HTLC) with real signatures · payment channel with revocation and a penalty · multi-hop HTLC route with shrinking deadlines |
 | 12 · Scaling & rollups | Rollup fee calculator (calldata vs blobs) · interactive fraud proof by bisection · data-availability sampling with and without erasure coding |
 | 13 · Security lab | Sign-or-reject wallet requests · find the vulnerable line in five contracts · oracle manipulation with a flash loan (spot vs TWAP) · k-of-n custody planner |
+| 14 · Chain analysis & incidents | Diagnose four thefts from on-chain evidence · trace 1,000 stolen ETH to exchanges, a bridge and a mixer · poison vs haircut vs FIFO taint · address clustering and the CoinJoin trap |
 
 Every module ends with key takeaways and collapsible **“Go deeper”** sections
 with protocol detail: the trilemma, length-extension attacks, version rolling
 and midstates, Schnorr and the quantum question, UTXO vs accounts, forks and
 finality, MEV, oracles, stablecoins, rollups, ERC-721 vs ERC-1155, flash loans,
 concentrated liquidity, SNARKs vs STARKs, trusted-setup ceremonies, SegWit and Taproot,
-time locks, bridges, sequencers, the Bybit theft, auditing tools and EIP-7702.
+time locks, bridges, sequencers, the Bybit theft, auditing tools, EIP-7702,
+bridge tracing, mixers, the Bitfinex and Ronin cases and recovery scams.
 
 Each module ends with two **practice problems** (fresh numbers every time, with a
 hint and a worked solution) and a quiz (70% to pass; best score remembered). The
@@ -104,8 +106,8 @@ js/demos/         one file per course module
 js/lib/           pure, tested building blocks: SHA-256, Keccak-256, RIPEMD-160,
                   secp256k1/ECDSA (RFC 6979), Base58Check/Bech32/EIP-55/CIDv1,
                   BIP-39/32, Bitcoin headers, consensus maths, AMM maths, a Bitcoin
-                  Script interpreter, scaling and security maths
-js/data/          quiz questions, practice problems, security cases, the BIP-39 wordlist, real Bitcoin block headers
+                  Script interpreter, scaling and security maths, taint and address clustering
+js/data/          quiz questions, practice problems, security and forensics cases, the BIP-39 wordlist, real Bitcoin block headers
 js/i18n/          one translation catalog per language (en.js = demo strings)
 tools/i18n.mjs    translation workflow: keys, check, export, import
 tests/            bun test suites for js/lib and the translations
@@ -129,6 +131,7 @@ constant-time** — never use it to protect real funds.
   retargeting, EIP-1559 and AMM/impermanent-loss maths
 - the Bitcoin Script interpreter and the rollup, fraud-proof, sampling, routing,
   oracle, custody and finality maths
+- taint rules, address clustering and the traced theft (its amounts must add up)
 - practice problems (300 draws each), the exam draw, and quiz data — including that
   the longest option isn’t usually the right one
 - every translation: complete, no stale keys, placeholders and inline tags intact,

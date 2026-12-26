@@ -2947,6 +2947,13 @@
     font-weight: 600;
   }
 
+  /* ---------- Chain analysis (module 14) ---------- */
+  /* Column-aligned logs scroll sideways instead of wrapping. */
+  .sign-card .evidence {
+    white-space: pre;
+    overflow-wrap: normal;
+  }
+
   #bug-pick {
     inline-size: 100%;
   }
